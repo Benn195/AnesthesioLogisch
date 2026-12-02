@@ -3,7 +3,8 @@ titel: OPA (Guedel)
 beschrijving: Orofaryngeale luchtweg die voorkomt dat de tong de keelholte afsluit.
 tags: [airway, vaardigheid, basis]
 aliases: [Guedel, Mayo-tube, Orofaryngeale luchtweg]
-volgorde: 2
+volgorde: 4
+status: concept
 ---
 
 ## Indicaties

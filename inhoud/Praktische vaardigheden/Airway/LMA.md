@@ -3,7 +3,8 @@ titel: LMA (larynxmasker)
 beschrijving: Supraglottisch luchtweghulpmiddel met een opblaasbare cuff – voor electieve ingrepen en als plan B.
 tags: [airway, vaardigheid, supraglottisch]
 aliases: [Larynxmasker, Laryngeal mask airway, Supraglottisch device, SGA]
-volgorde: 4
+volgorde: 6
+status: concept
 ---
 
 ## Indicaties

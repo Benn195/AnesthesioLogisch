@@ -27,7 +27,8 @@ function renderNav(nodes, currentId, depth = 0) {
         ${renderNav(n.children, currentId, depth + 1)}</details></li>`;
       }
       const actief = n.page.id === currentId ? ' aria-current="page"' : '';
-      return `<li><a href="${n.page.url}"${actief}>${escapeHtml(n.page.title)}</a></li>`;
+      const leeg = n.page.status === 'in-ontwikkeling';
+      return `<li><a href="${n.page.url}"${actief}${leeg ? ' class="nav-leeg" title="Deze pagina is nog in ontwikkeling"' : ''}>${escapeHtml(n.page.title)}</a></li>`;
     })
     .join('')}</ul>`;
 }
@@ -55,6 +56,7 @@ export function layout(o) {
 </script>
 <script src="${base}assets/app.js?v=${site.versie}" defer></script>
 ${scripts.animaties ? `<script src="${base}assets/animaties.js?v=${site.versie}" defer></script>` : ''}
+${scripts.rekenhulpen ? `<script src="${base}assets/rekenhulpen.js?v=${site.versie}" defer></script>` : ''}
 </head>
 <body class="${page.isHome ? 'is-home' : 'is-pagina'}">
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -113,12 +115,19 @@ export function artikel(o) {
   <header class="artikel-kop">
     <h1>${page.icoon ? `<span class="titel-icoon">${escapeHtml(page.icoon)}</span>` : ''}${escapeHtml(page.title)}</h1>
     ${page.description ? `<p class="intro">${escapeHtml(page.description)}</p>` : ''}
+    ${statusBadge(page)}
     <div class="meta">${page.updated ? `<span>Bijgewerkt ${formatDatum(page.updated)}</span>` : ''}${page.leestijd ? `<span>${page.leestijd} min lezen</span>` : ''}${page.auteur ? `<span>Door ${escapeHtml(page.auteur)}</span>` : ''}</div>
     ${tags}
   </header>
   <div class="prose">
+${page.status === 'in-ontwikkeling' ? `<div class="callout callout-todo in-ontwikkeling"><div class="callout-kop"><span class="callout-icoon">🚧</span><span class="callout-titel">Deze pagina is in ontwikkeling</span></div><div class="callout-inhoud"><p>Hieronder zie je welke onderwerpen op deze pagina komen. De inhoud volgt binnenkort.</p></div></div>` : ''}
 ${html}
   </div>
+  ${
+    page.bronnen?.length
+      ? `<section class="bronnen" id="bronnen"><h2>Bronnen</h2><ol>${page.bronnen.map((b) => `<li>${linkify(b)}</li>`).join('')}</ol></section>`
+      : ''
+  }
   ${
     backlinks.length
       ? `<section class="backlinks"><h2>Gelinkt vanuit</h2><ul>${backlinks
@@ -136,6 +145,30 @@ ${html}
 </article>`;
 }
 
+const STATUS_LABEL = {
+  'in-ontwikkeling': ['🚧', 'In ontwikkeling', 'De inhoud van deze pagina volgt nog.'],
+  concept: ['📝', 'Concept – nog niet medisch gecontroleerd', 'Deze tekst is een eerste versie. Controleer informatie altijd met de bronnen en het lokale protocol.'],
+  review: ['🔍', 'Wordt medisch gecontroleerd', 'Deze pagina wordt op dit moment nagekeken.'],
+  goedgekeurd: ['✅', 'Medisch gecontroleerd', ''],
+};
+
+function statusBadge(page) {
+  if (!page.status || page.isHome) return '';
+  const [icoon, label, uitleg] = STATUS_LABEL[page.status] || STATUS_LABEL.concept;
+  let extra = '';
+  if (page.status === 'goedgekeurd') {
+    const wie = page.gecontroleerdDoor ? ` door ${escapeHtml(page.gecontroleerdDoor)}` : '';
+    const wanneer = page.gecontroleerdOp ? ` op ${formatDatum(page.gecontroleerdOp)}` : '';
+    extra = wie || wanneer ? `${wie}${wanneer}` : '';
+  }
+  return `<p class="status status-${page.status}" title="${escapeHtml(uitleg)}"><span aria-hidden="true">${icoon}</span> ${label}${extra}</p>`;
+}
+
+function linkify(s) {
+  const esc = escapeHtml(s);
+  return esc.replace(/https?:\/\/[^\s<)]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener" class="extern">${u}</a>`);
+}
+
 export function kaartLijst(pages) {
   return `<div class="kaarten">${pages
     .map(
@@ -143,6 +176,7 @@ export function kaartLijst(pages) {
   ${p.icoon ? `<span class="kaart-icoon">${escapeHtml(p.icoon)}</span>` : ''}
   <strong>${escapeHtml(p.title)}</strong>
   ${p.description ? `<span>${escapeHtml(p.description)}</span>` : ''}
+  ${p.status === 'in-ontwikkeling' ? '<small class="kaart-binnenkort">🚧 Binnenkort</small>' : ''}
 </a>`,
     )
     .join('')}</div>`;

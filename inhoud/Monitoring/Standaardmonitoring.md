@@ -1,9 +1,10 @@
 ---
-titel: Standaardmonitoring
+titel: De OK-monitor
 beschrijving: ECG, saturatie, bloeddruk en capnografie – de basis van elke anesthesie. Met een interactieve OK-monitor.
 tags: [monitoring, basis, ok-monitor]
-aliases: [OK-monitor, Monitor]
+aliases: [OK-monitor, Monitor, Standaardmonitoring]
 volgorde: 1
+status: concept
 ---
 
 ## De OK-monitor

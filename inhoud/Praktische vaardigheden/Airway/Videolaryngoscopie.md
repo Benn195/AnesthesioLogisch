@@ -3,7 +3,8 @@ titel: Videolaryngoscopie
 beschrijving: Intuberen met een camera op het laryngoscoopblad – beter zicht, met eigen valkuilen.
 tags: [airway, vaardigheid, intubatie]
 aliases: [Videolaryngoscoop, VL, McGrath, Glidescope, C-MAC]
-volgorde: 7
+volgorde: 9
+status: concept
 ---
 
 ## Wat is het?

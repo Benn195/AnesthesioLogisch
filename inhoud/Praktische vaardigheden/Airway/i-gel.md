@@ -3,7 +3,8 @@ titel: i-gel
 beschrijving: Supraglottisch device zonder opblaasbare cuff, met maagkanaal en bijtblok.
 tags: [airway, vaardigheid, supraglottisch]
 aliases: [igel, I-gel]
-volgorde: 5
+volgorde: 7
+status: concept
 ---
 
 ## Wat is het?

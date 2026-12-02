@@ -3,7 +3,8 @@ titel: Femoralisblok
 beschrijving: Blokkade van de n. femoralis in de lies – voor heup-, femur- en knieoperaties.
 tags: [regionale-anesthesie, vaardigheid, echo, onderste-extremiteit]
 aliases: [Femoralis, N. femoralis blok, Femoral nerve block]
-volgorde: 3
+volgorde: 7
+status: concept
 ---
 
 ## Anatomie

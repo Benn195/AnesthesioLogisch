@@ -1,17 +1,18 @@
 ---
 titel: Farmacologie
 icoon: 💊
-beschrijving: "De middelen die je dagelijks gebruikt, per categorie: werking, indicaties, contra-indicaties en dosering."
-volgorde: 2
+beschrijving: "De middelen die je dagelijks gebruikt, per groep: werking, indicaties, contra-indicaties en dosering."
+volgorde: 5
+status: concept
 ---
 
 Een algehele anesthesie rust op drie pijlers – de **anesthesie-triade**:
 
-1. **Hypnose** – bewustzijnsverlies: [[Inductiemiddelen]], [[Inhalatie-anesthetica]]
-2. **Analgesie** – pijnstilling: [[Opioïden]]
+1. **Hypnose** – bewustzijnsverlies: [[Intraveneuze anesthetica]], [[Dampanesthetica]]
+2. **Analgesie** – pijnstilling: [[Analgetica]]
 3. **Spierverslapping** – voor intubatie en chirurgie: [[Spierrelaxantia]]
 
-Daarnaast heb je middelen nodig om effecten op te heffen ([[Reversal]]), de bloeddruk te ondersteunen ([[Vasopressoren]]) en patiënten licht te sederen ([[Sedatie]]).
+Daarnaast heb je middelen nodig om de circulatie te ondersteunen ([[Vasopressiva en inotropica]], [[Antihypertensiva]]), misselijkheid te voorkomen ([[Anti-emetica]]) en vocht te geven ([[Vloeistoffen]]). De basis – hoe een middel zich door het lichaam beweegt en hoe het werkt – vind je bij [[Farmacokinetiek en farmacodynamiek]].
 
 ## Zo is elke medicijnpagina opgebouwd
 
@@ -26,7 +27,7 @@ Daarnaast heb je middelen nodig om effecten op te heffen ([[Reversal]]), de bloe
 | **In de praktijk** | Tips en valkuilen van de werkvloer |
 
 > [!dosering] Over de doseringen op deze site
-> Doseringen zijn **indicatief** voor gezonde volwassenen en bedoeld voor onderwijs. Pas aan voor leeftijd, gewicht (ideaal vs. totaal lichaamsgewicht), comorbiditeit en het **lokale protocol**. Controleer bij twijfel het [Farmacotherapeutisch Kompas](https://www.farmacotherapeutischkompas.nl).
+> Doseringen zijn **indicatief** voor gezonde volwassenen en bedoeld voor onderwijs. Pas aan voor leeftijd, gewicht (zie [[Lichaamsgewicht]]), comorbiditeit en het **lokale protocol**. Controleer bij twijfel het [Farmacotherapeutisch Kompas](https://www.farmacotherapeutischkompas.nl).
 
 > [!warning] Medicatieveiligheid
 > - Label **elke** spuit direct na het optrekken, met naam en concentratie.

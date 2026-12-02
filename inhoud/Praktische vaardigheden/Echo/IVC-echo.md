@@ -4,6 +4,7 @@ beschrijving: De vena cava inferior meten als indicatie voor de rechter atriumdr
 tags: [echo, pocus, hemodynamiek, vaardigheid]
 aliases: [IVC, Vena cava inferior, VCI]
 volgorde: 4
+status: concept
 ---
 
 ## Indicaties

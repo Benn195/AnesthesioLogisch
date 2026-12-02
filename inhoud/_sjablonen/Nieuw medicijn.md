@@ -3,6 +3,9 @@ titel: "{{title}}"
 beschrijving: Groep en belangrijkste toepassing in één zin.
 tags: [farmacologie]
 aliases: []
+status: concept
+bronnen:
+  - "Auteur. Titel. Boek/tijdschrift, jaar."
 ---
 
 ## In het kort

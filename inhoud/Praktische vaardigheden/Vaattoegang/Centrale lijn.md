@@ -3,7 +3,8 @@ titel: Centrale lijn
 beschrijving: Een centraal veneuze katheter echogeleid inbrengen via de v. jugularis interna met de Seldingertechniek.
 tags: [vaattoegang, vaardigheid, echo]
 aliases: [CVC, CVL, Centraal veneuze katheter]
-volgorde: 3
+volgorde: 6
+status: concept
 ---
 
 ## Indicaties

@@ -1,9 +1,10 @@
 ---
-titel: Maskerventilatie
+titel: Kapbeademing
 beschrijving: De basis van het luchtwegmanagement – en vaak de lastigste vaardigheid om echt goed te beheersen.
 tags: [airway, vaardigheid, basis]
-aliases: [Masker-ballonbeademing, Kapbeademing]
-volgorde: 1
+aliases: [Kapbeademing, Masker-ballonbeademing]
+volgorde: 3
+status: concept
 ---
 
 ## Indicaties

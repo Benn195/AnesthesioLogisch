@@ -4,6 +4,7 @@ beschrijving: Een perifere intraveneuze katheter inbrengen – maat, techniek en
 tags: [vaattoegang, vaardigheid, basis]
 aliases: [Infuus, Venflon, PIVC, Perifere infuusnaald]
 volgorde: 1
+status: concept
 ---
 
 ## Indicaties

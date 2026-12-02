@@ -4,6 +4,7 @@ icoon: 🫁
 beschrijving: Van kinlift tot fiberoptische intubatie – alle technieken om de luchtweg vrij te maken en te beveiligen.
 volgorde: 1
 aliases: [Luchtweg, Luchtwegmanagement]
+status: concept
 ---
 
 Oxygenatie gaat altijd vóór intubatie. Werk van eenvoudig naar complex, en heb **altijd een plan B, C en D** voordat je begint.

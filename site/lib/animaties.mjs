@@ -52,3 +52,20 @@ export const ANIMATIES = [
     opties: {},
   },
 ];
+
+// Rekenhulpen (calculators) die in een notitie gebruikt kunnen worden:
+//
+// ```rekenhulp
+// bmi
+// ```
+export const REKENHULPEN = [
+  { naam: 'dosering', alias: ['dosis', 'medicatie'], titel: 'Dosering per kg' },
+  { naam: 'gewicht', alias: ['ibw', 'abw', 'lbw', 'lichaamsgewicht'], titel: 'Lichaamsgewicht (IBW, ABW, LBW)' },
+  { naam: 'teugvolume', alias: ['tv', 'beademing'], titel: 'Teugvolume' },
+  { naam: 'qtc', alias: ['qt'], titel: 'QTc-interval' },
+  { naam: 'map', alias: ['bloeddruk'], titel: 'Gemiddelde arteriële druk (MAP)' },
+  { naam: 'bmi', alias: [], titel: 'Body Mass Index (BMI)' },
+  { naam: 'stopbang', alias: ['stop-bang', 'osas'], titel: 'STOP-BANG' },
+  { naam: 'apfel', alias: ['ponv'], titel: 'Apfel-score (PONV)' },
+  { naam: 'chadsvasc', alias: ['cha2ds2-vasc', 'chads-vasc', 'cha2ds2vasc'], titel: 'CHA₂DS₂-VASc' },
+];

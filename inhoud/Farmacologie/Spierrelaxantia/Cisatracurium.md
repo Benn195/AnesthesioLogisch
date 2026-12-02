@@ -4,6 +4,7 @@ beschrijving: Spierrelaxans dat orgaanonafhankelijk wordt afgebroken – geschik
 tags: [spierverslapper]
 aliases: [Nimbex]
 volgorde: 3
+status: concept
 ---
 
 ## In het kort
