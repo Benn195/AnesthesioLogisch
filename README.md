@@ -22,6 +22,8 @@ site/                 ← bouwcode (hoeft de beheerder nooit aan te komen)
 - **Automatisch**: navigatiemenu uit de mappenstructuur, kruimelpad, inhoudsopgave, "Gelinkt vanuit" (backlinks), vorige/volgende, tagpagina's, overzichtspagina's per map, "recent bijgewerkt" (uit de git-geschiedenis) en een waarschuwing bij links naar pagina's die nog niet bestaan.
 - **Zoeken** met `Ctrl/Cmd + K` of `/`.
 - **Quizvragen** via een ```` ```quiz ```` blok.
+- **Rekenhulpen** via een ```` ```rekenhulp ```` blok: `dosering`, `gewicht`, `teugvolume`, `qtc`, `map`, `bmi`, `stopbang`, `apfel`, `chadsvasc`. Patiëntgegevens worden gedeeld tussen alle rekenhulpen.
+- **Controlestatus en bronnen** per pagina (`status`, `bronnen`, `gecontroleerd_door`, `gecontroleerd_op`): de site toont of een pagina in ontwikkeling, concept, in review of medisch gecontroleerd is.
 - **Interactieve animaties** via een ```` ```animatie ```` blok:
 
 | Naam | Inhoud |

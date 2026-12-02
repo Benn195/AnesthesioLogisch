@@ -2,8 +2,9 @@
 titel: Echo
 icoon: 🔊
 beschrijving: Point-of-care echografie (POCUS) voor de anesthesist – long, hart, eFAST en vena cava inferior.
-volgorde: 3
+volgorde: 7
 aliases: [Echografie, POCUS, Point-of-care echo]
+status: concept
 ---
 
 Point-of-care echografie (POCUS) beantwoordt aan het bed een **gerichte vraag** met een ja/nee-antwoord: *is er een pneumothorax? Is er vocht rond het hart? Pompt de linker ventrikel?* Het is geen vervanging voor een volledig echo-onderzoek door een specialist.

@@ -3,7 +3,8 @@ titel: Intubatie
 beschrijving: Endotracheale intubatie met directe laryngoscopie – voorbereiding, techniek en bevestiging.
 tags: [airway, vaardigheid, intubatie]
 aliases: [Endotracheale intubatie, Laryngoscopie]
-volgorde: 6
+volgorde: 8
+status: concept
 ---
 
 ## Indicaties

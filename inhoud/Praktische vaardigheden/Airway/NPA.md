@@ -3,7 +3,8 @@ titel: NPA (neustube)
 beschrijving: Nasofaryngeale luchtweg die ook door een half-bewuste patiënt wordt verdragen.
 tags: [airway, vaardigheid, basis]
 aliases: [Nasofaryngeale luchtweg, Wendl-tube]
-volgorde: 3
+volgorde: 5
+status: concept
 ---
 
 ## Indicaties

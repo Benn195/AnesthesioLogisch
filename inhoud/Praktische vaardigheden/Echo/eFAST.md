@@ -4,6 +4,7 @@ beschrijving: Extended Focused Assessment with Sonography in Trauma – vrij voc
 tags: [echo, pocus, trauma, vaardigheid]
 aliases: [FAST, Extended FAST]
 volgorde: 3
+status: concept
 ---
 
 ## Indicaties

@@ -3,7 +3,8 @@ titel: Arterielijn
 beschrijving: Invasieve bloeddrukmeting via de a. radialis – inbrengen, nulpunt bepalen en de curve beoordelen.
 tags: [vaattoegang, vaardigheid, monitoring]
 aliases: [Arteriële lijn, Art-lijn, Arterial line, Invasieve bloeddruk]
-volgorde: 2
+volgorde: 4
+status: concept
 ---
 
 ## Indicaties

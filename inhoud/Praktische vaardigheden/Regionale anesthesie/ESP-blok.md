@@ -3,7 +3,8 @@ titel: ESP-blok
 beschrijving: Erector spinae plane-blok – een veilig, eenvoudig fasciaal blok voor thorax en buik.
 tags: [regionale-anesthesie, vaardigheid, echo, thorax]
 aliases: [ESP, Erector spinae plane block]
-volgorde: 2
+volgorde: 5
+status: concept
 ---
 
 ## Wat is het?

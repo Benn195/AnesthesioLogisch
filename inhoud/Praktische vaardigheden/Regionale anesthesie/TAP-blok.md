@@ -3,7 +3,8 @@ titel: TAP-blok
 beschrijving: Transversus abdominis plane-blok voor pijnstilling van de buikwand.
 tags: [regionale-anesthesie, vaardigheid, echo, buik]
 aliases: [TAP, Transversus abdominis plane block]
-volgorde: 1
+volgorde: 3
+status: concept
 ---
 
 ## Wat is het?

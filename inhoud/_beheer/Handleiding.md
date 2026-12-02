@@ -22,6 +22,7 @@ Dat is alles. 🎉
 1. Klik met de rechtermuisknop op de map waar de pagina in hoort (bijv. *Farmacologie/Opioïden*) → **Nieuwe notitie**.
 2. Geef de notitie een duidelijke naam, bijv. `Ketamine`. Die naam wordt de titel op de website.
 3. Kies via `Ctrl/Cmd + P` → *Sjabloon invoegen* het sjabloon **Nieuwe pagina**, **Nieuw medicijn** of **Nieuwe vaardigheid**.
+   Een lege pagina met `status: in-ontwikkeling` vullen? Vervang de lijst "Wat komt op deze pagina?" door je tekst en zet de status op `concept`.
 4. Vul de tekst in.
 
 **Een nieuw onderwerp (map)?** Maak een nieuwe map, en daarin een notitie met *precies dezelfde naam* als de map (bijv. `Luchtweg/Luchtweg.md`). Die notitie wordt de overzichtspagina van dat onderwerp, en het onderwerp verschijnt vanzelf als kaart op de startpagina.
@@ -39,7 +40,34 @@ Bovenaan elke notitie staan **eigenschappen** (in Obsidian: *Properties*). Ze zi
 | `volgorde` | Positie in het menu (laag = bovenaan) | `1` |
 | `icoon` | Emoji bij een onderwerp (mapnotitie) | `💊` |
 | `auteur` | Naam van de schrijver | `Dr. Jansen` |
-| `concept` | `true` = nog níet publiceren | `true` |
+| `status` | Controlestatus, zichtbaar op de site (zie hieronder) | `concept` |
+| `bronnen` | Lijst met gebruikte bronnen, onderaan de pagina getoond | zie hieronder |
+| `gecontroleerd_door` | Wie de pagina medisch heeft gecontroleerd | `A. Bakker, anesthesioloog` |
+| `gecontroleerd_op` | Datum van de controle | `2027-01-15` |
+| `concept` | `true` = helemaal níet publiceren | `true` |
+
+### Controlestatus
+
+Elke pagina toont bovenaan een label, zodat studenten weten hoe betrouwbaar de tekst is:
+
+| `status` | Label op de site | Betekenis |
+|---|---|---|
+| `in-ontwikkeling` | 🚧 In ontwikkeling | Lege pagina, alleen de geplande onderwerpen |
+| `concept` | 📝 Concept – nog niet medisch gecontroleerd | Eerste versie (ook de standaard als je niets invult) |
+| `review` | 🔍 Wordt medisch gecontroleerd | Iemand is aan het nakijken |
+| `goedgekeurd` | ✅ Medisch gecontroleerd door … op … | Gecontroleerd; vul ook `gecontroleerd_door` en `gecontroleerd_op` in |
+
+**Werkwijze:** lees een conceptpagina na, controleer de feiten met de bronnen, pas aan waar nodig en zet dan `status: goedgekeurd` met je naam en de datum.
+
+### Bronnen
+
+```yaml
+bronnen:
+  - "Miller's Anesthesia, 10e editie, hoofdstuk 23."
+  - "NVA-richtlijn Perioperatief traject. https://richtlijnendatabase.nl"
+```
+
+Zet elke bron tussen aanhalingstekens. Een webadres wordt op de site automatisch een link.
 
 ## 4. Opmaak – spiekbriefje
 
@@ -118,6 +146,16 @@ scenario: bronchospasme
 ````
 
 In Obsidian zie je alleen het blok met tekst; op de website wordt het de echte animatie.
+
+### Rekenhulp (calculator) invoegen
+
+````
+```rekenhulp
+bmi
+```
+````
+
+Beschikbaar: `dosering`, `gewicht`, `teugvolume`, `qtc`, `map`, `bmi`, `stopbang`, `apfel`, `chadsvasc`.
 
 ### Stroomschema
 

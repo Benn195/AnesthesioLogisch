@@ -4,6 +4,7 @@ beschrijving: Pneumothorax, longoedeem, consolidatie en pleuravocht herkennen me
 tags: [echo, pocus, long, vaardigheid]
 aliases: [Long, Longechografie, Lung ultrasound, LUS]
 volgorde: 1
+status: concept
 ---
 
 ## Indicaties

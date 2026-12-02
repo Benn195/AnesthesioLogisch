@@ -5,7 +5,7 @@ import MarkdownIt from 'markdown-it';
 import footnote from 'markdown-it-footnote';
 import mark from 'markdown-it-mark';
 import { escapeHtml, slugify } from './util.mjs';
-import { ANIMATIES } from './animaties.mjs';
+import { ANIMATIES, REKENHULPEN } from './animaties.mjs';
 
 const CALLOUTS = {
   note: { icon: '📝', label: 'Notitie' },
@@ -262,6 +262,7 @@ export function createMarkdown(ctx) {
     const lang = t.info.trim().split(/\s+/)[0].toLowerCase();
     if (lang === 'animatie' || lang === 'animation') return renderAnimatie(t.content, env);
     if (lang === 'quiz') return renderQuiz(t.content, md, env);
+    if (lang === 'rekenhulp' || lang === 'calculator') return renderRekenhulp(t.content, env);
     if (lang === 'mermaid') {
       env.mermaid = true;
       return `<pre class="mermaid">${escapeHtml(t.content)}</pre>\n`;
@@ -290,6 +291,21 @@ function renderAnimatie(content, env) {
     if (m && /^[\w-]+$/.test(m[1])) attrs.push(`${m[1].toLowerCase()}="${escapeHtml(m[2].trim())}"`);
   }
   return `<${def.element} ${attrs.join(' ')}><noscript>Deze interactieve animatie heeft JavaScript nodig.</noscript></${def.element}>\n`;
+}
+
+function renderRekenhulp(content, env) {
+  const lines = content
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const naam = (lines.shift() || '').toLowerCase();
+  const def = REKENHULPEN.find((r) => r.naam === naam || r.alias.includes(naam));
+  if (!def) {
+    const bekend = REKENHULPEN.map((r) => r.naam).join(', ');
+    return `<div class="callout callout-warning"><div class="callout-kop"><span class="callout-icoon">⚠️</span><span class="callout-titel">Onbekende rekenhulp: “${escapeHtml(naam)}”</span></div><div class="callout-inhoud"><p>Beschikbare rekenhulpen: ${escapeHtml(bekend)}.</p></div></div>`;
+  }
+  env.rekenhulpen = true;
+  return `<al-rekenhulp type="${def.naam}"><noscript>Deze rekenhulp heeft JavaScript nodig.</noscript></al-rekenhulp>\n`;
 }
 
 // ```quiz

@@ -83,6 +83,10 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
         title: String(fm.titel || fm.title || name),
         description: fm.beschrijving || fm.description || '',
         icoon: fm.icoon || fm.icon || '',
+        status: normStatus(fm.status),
+        bronnen: toBronnen(fm.bronnen || fm.bron || fm.sources),
+        gecontroleerdDoor: fm.gecontroleerd_door || '',
+        gecontroleerdOp: fm.gecontroleerd_op || '',
         auteur: fm.auteur || fm.author || '',
         order: Number.isFinite(Number(fm.volgorde ?? fm.order)) ? Number(fm.volgorde ?? fm.order) : 999,
         aliases: toList(fm.aliases || fm.alias),
@@ -128,7 +132,7 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
 
   // ---------- 3. Markdown renderen ----------
   for (const p of pages) {
-    const env = { links: new Set(), tags: new Set(), animaties: new Set(), broken: [], toc: [] };
+    const env = { links: new Set(), tags: new Set(), animaties: new Set(), rekenhulpen: false, broken: [], toc: [] };
     p.html = md.render(p.body, env)
       // Obsidian-takenlijstjes: - [ ] en - [x]
       .replace(/<li>\[( |x|X)\] ?/g, (_m, x) => `<li class="taak"><input type="checkbox" disabled${x.trim() ? ' checked' : ''}> `);
@@ -192,7 +196,7 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
       nav: tree,
       currentId: page.id,
       toc: opts.toc || [],
-      scripts: { animaties: opts.animaties },
+      scripts: { animaties: opts.animaties, rekenhulpen: opts.rekenhulpen },
       description: opts.description,
     });
 
@@ -213,7 +217,7 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
   for (const p of pages) {
     markCurrent(tree, p.id);
     if (p.isHome) {
-      await write(p.outFile, pageShell(p, renderHome(p, tree, animPages, recent.slice(0, 6), base), { animaties: p.env.animaties.size > 0 }));
+      await write(p.outFile, pageShell(p, renderHome(p, tree, animPages, recent.filter((r) => r.status !== 'in-ontwikkeling').slice(0, 6), base), { animaties: p.env.animaties.size > 0, rekenhulpen: p.env.rekenhulpen }));
       continue;
     }
     let html = p.html;
@@ -230,7 +234,7 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
       prevNext: { prev: flat[i - 1], next: flat[i + 1] },
       tagUrl,
     });
-    await write(p.outFile, pageShell(p, body, { toc: p.env.toc, animaties: p.env.animaties.size > 0 }));
+    await write(p.outFile, pageShell(p, body, { toc: p.env.toc, animaties: p.env.animaties.size > 0, rekenhulpen: p.env.rekenhulpen }));
   }
 
   // Automatische overzichtspagina's voor mappen zonder eigen mapnotitie
@@ -362,7 +366,7 @@ function folderListing(node) {
   const items = node.children.map((c) =>
     c.type === 'map'
       ? { url: c.url, title: c.title, description: c.description, icoon: c.icoon || '📁' }
-      : { url: c.page.url, title: c.page.title, description: c.page.description, icoon: c.page.icoon },
+      : { url: c.page.url, title: c.page.title, description: c.page.description, icoon: c.page.icoon, status: c.page.status },
   );
   if (!items.length) return '';
   return `<h2 id="in-deze-map">In dit onderdeel</h2>${kaartLijst(items)}`;
@@ -445,6 +449,21 @@ function parseFrontmatter(raw, rel, warnings) {
     warnings.push(`${rel}: de eigenschappen bovenaan bevatten een opmaakfout (tip: zet tekst met een dubbele punt tussen "aanhalingstekens")`);
     return { data, content: raw.slice(m[0].length) };
   }
+}
+
+const STATUSSEN = ['in-ontwikkeling', 'concept', 'review', 'goedgekeurd'];
+function normStatus(v) {
+  const s = String(v || '').toLowerCase().trim().replace(/\s+/g, '-');
+  if (STATUSSEN.includes(s)) return s;
+  if (['gecontroleerd', 'akkoord', 'approved'].includes(s)) return 'goedgekeurd';
+  if (['in-review', 'ter-controle'].includes(s)) return 'review';
+  if (['leeg', 'todo', 'binnenkort'].includes(s)) return 'in-ontwikkeling';
+  return 'concept';
+}
+
+function toBronnen(v) {
+  if (!v) return [];
+  return (Array.isArray(v) ? v : [v]).map(String).map((s) => s.trim()).filter(Boolean);
 }
 
 function toList(v) {

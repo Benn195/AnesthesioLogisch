@@ -2,8 +2,9 @@
 titel: Spierrelaxantia
 icoon: 💪
 beschrijving: Spierverslappers voor intubatie en chirurgie, en hoe je hun effect meet.
-volgorde: 3
-aliases: [Spierverslappers]
+volgorde: 4
+aliases: [Spierverslappers, Reversal, Antagonisten]
+status: concept
 ---
 
 Spierrelaxantia blokkeren de neuromusculaire overdracht op de motorische eindplaat. Ze hebben **geen** hypnotisch of analgetisch effect: een verslapte patiënt moet altijd voldoende diep slapen.
@@ -24,3 +25,12 @@ Meet het effect altijd met een zenuwstimulator, bij voorkeur **kwantitatief**. P
 
 > [!danger] Bewust verslapt = altijd een hypnoticum
 > Awareness onder spierverslapping is een traumatische ervaring. Controleer dat de hypnose loopt (vaporizer aan, propofolpomp loopt, infuus niet paravasaal).
+
+## Reversal: het blok opheffen
+
+| Middel | Heft op | Belangrijk |
+|---|---|---|
+| [[Sugammadex]] | [[Rocuronium]] (en vecuronium) | Ook diep blok; snel en voorspelbaar |
+| [[Neostigmine]] | Niet-depolariserende spierrelaxantia | Alleen ondiep blok; altijd met anticholinergicum |
+
+Hoe de overdracht van zenuw naar spier werkt, lees je bij [[Neuromusculaire overdracht]]. Andere antagonisten: [[Naloxon]] (opioïden) en [[Flumazenil]] (benzodiazepinen).

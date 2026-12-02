@@ -3,7 +3,8 @@ titel: Interscalenusblok
 beschrijving: Blokkade van de plexus brachialis tussen de scalenusspieren – de standaard voor schouderchirurgie.
 tags: [regionale-anesthesie, vaardigheid, echo, bovenste-extremiteit]
 aliases: [Interscalenus, Interscalene block, ISB]
-volgorde: 4
+volgorde: 8
+status: concept
 ---
 
 ## Anatomie

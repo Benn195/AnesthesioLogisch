@@ -4,6 +4,7 @@ beschrijving: "Het enige depolariserende spierrelaxans: snelste begin en kortste
 tags: [spierverslapper, rsi]
 aliases: [Suxamethonium, Sux, Celocurine]
 volgorde: 1
+status: concept
 ---
 
 ## In het kort

@@ -2,6 +2,9 @@
 titel: "{{title}}"
 beschrijving: Eén zin die uitlegt waar deze pagina over gaat.
 tags: []
+status: concept
+bronnen:
+  - "Auteur. Titel. Boek/tijdschrift, jaar."
 ---
 
 ## Inleiding

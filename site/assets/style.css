@@ -591,3 +591,59 @@ details.callout[open] summary.callout-kop::after { content: '−'; }
 .o2-uitslag { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 18px 4px; }
 .o2-uitslag div { padding: 8px 12px; border-radius: 10px; background: var(--bg-3); font-size: 13px; color: var(--tekst-3); }
 .o2-uitslag b { display: block; font-size: 20px; color: var(--tekst); font-variant-numeric: tabular-nums; }
+
+/* ---------- Controlestatus en bronnen ---------- */
+.status {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 14px 0 0; padding: 4px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 650; cursor: help;
+}
+.status-concept { background: color-mix(in srgb, var(--oranje) 14%, var(--bg-2)); color: color-mix(in srgb, var(--oranje) 80%, var(--tekst)); }
+.status-review { background: color-mix(in srgb, var(--blauw) 14%, var(--bg-2)); color: color-mix(in srgb, var(--blauw) 80%, var(--tekst)); }
+.status-goedgekeurd { background: color-mix(in srgb, var(--groen) 14%, var(--bg-2)); color: color-mix(in srgb, var(--groen) 80%, var(--tekst)); }
+.status-in-ontwikkeling { background: var(--bg-3); color: var(--tekst-2); }
+.bronnen { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rand); font-size: 14.5px; color: var(--tekst-2); }
+.bronnen h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--tekst-3); margin: 0 0 8px; }
+.bronnen ol { margin: 0; padding-left: 22px; }
+.bronnen li { margin: 4px 0; }
+.nav-lijst a.nav-leeg { color: var(--tekst-3); }
+.kaart small.kaart-binnenkort { color: var(--tekst-3); }
+
+/* ---------- Rekenhulpen ---------- */
+.rh-kaart { margin: 1.8em 0; border-radius: 18px; border: 1px solid var(--rand); background: var(--bg-2); box-shadow: var(--schaduw); overflow: hidden; font-size: 15px; line-height: 1.5; }
+.rh-kop { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--rand); }
+.rh-kop h4 { margin: 0 !important; font-size: 16.5px; flex: 1; }
+.rh-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.rh-invoer { padding: 16px 18px; display: grid; gap: 12px; align-content: start; border-right: 1px solid var(--rand); }
+.rh-uitvoer { padding: 16px 18px; display: grid; gap: 10px; align-content: start; background: color-mix(in srgb, var(--accent) 4%, var(--bg-2)); }
+.rh-veld { display: grid; gap: 4px; }
+.rh-veld > span { font-size: 13px; font-weight: 650; color: var(--tekst-2); }
+.rh-veld input, .rh-veld select {
+  width: 100%; font: inherit; font-size: 16px; color: var(--tekst);
+  padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--rand); background: var(--bg);
+}
+.rh-veld input:focus, .rh-veld select:focus { outline: none; border-color: var(--accent); }
+.rh-eenheid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.rh-eenheid em { font-style: normal; font-size: 14px; color: var(--tekst-3); min-width: 40px; }
+.rh-keuze { display: flex; gap: 6px; flex-wrap: wrap; }
+.rh-keuze button { flex: 1; min-width: 80px; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--rand); background: var(--bg); color: var(--tekst-2); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.rh-keuze button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-zacht); color: var(--accent-sterk); }
+.rh-vink { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--rand); background: var(--bg); cursor: pointer; font-size: 14.5px; }
+.rh-vink:has(input:checked) { border-color: var(--accent); background: var(--accent-zacht); }
+.rh-vink input { margin-top: 3px; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+.rh-vink b { color: var(--accent-sterk); margin-right: 2px; }
+.rh-vink small { margin-left: auto; color: var(--tekst-3); font-weight: 700; white-space: nowrap; }
+.rh-resultaat { padding: 12px 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--rand); }
+.rh-resultaat span { display: block; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--tekst-3); }
+.rh-resultaat b { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.rh-resultaat small { display: block; color: var(--tekst-2); font-size: 13.5px; margin-top: 2px; }
+.rh-resultaat.rh-hoofd { border-color: color-mix(in srgb, var(--accent) 45%, var(--rand)); }
+.rh-resultaat.rh-hoofd b { font-size: 32px; color: var(--accent-sterk); }
+.rh-uitleg { font-size: 14px; color: var(--tekst-2); padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--c, var(--tekst-3)); background: var(--bg-2); }
+.rh-uitleg.groen { --c: var(--groen); } .rh-uitleg.oranje { --c: var(--oranje); } .rh-uitleg.rood { --c: var(--rood); }
+.rh-leeg { color: var(--tekst-3); font-size: 14.5px; }
+.rh-voetnoot { margin: 0; padding: 10px 18px 14px; font-size: 12.5px; color: var(--tekst-3); border-top: 1px solid var(--rand); }
+@media (max-width: 700px) {
+  .rh-body { grid-template-columns: 1fr; }
+  .rh-invoer { border-right: 0; border-bottom: 1px solid var(--rand); }
+}

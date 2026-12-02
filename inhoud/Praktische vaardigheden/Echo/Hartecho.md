@@ -4,6 +4,7 @@ beschrijving: Gerichte hartecho om pompfunctie, rechter ventrikel, vulling en pe
 tags: [echo, pocus, hart, vaardigheid]
 aliases: [Hart echo, FoCUS, Focused cardiac ultrasound, TTE]
 volgorde: 2
+status: concept
 ---
 
 ## Indicaties

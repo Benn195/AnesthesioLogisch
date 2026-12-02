@@ -3,7 +3,8 @@ titel: Fiberoptiek
 beschrijving: Flexibele (fiberoptische) intubatie, ook bij een wakkere patiënt – de techniek voor de verwachte zeer moeilijke luchtweg.
 tags: [airway, vaardigheid, intubatie, moeilijke-luchtweg]
 aliases: [Fiberoptische intubatie, Wakkere intubatie, AFOI, Flexibele scoop]
-volgorde: 8
+volgorde: 12
+status: concept
 ---
 
 ## Wat is het?

@@ -4,6 +4,7 @@ icoon: 🎯
 beschrijving: Echogeleide zenuw- en fasciale blokken – veiligheid, lokaal anesthetica en de belangrijkste blokken.
 volgorde: 4
 aliases: [Zenuwblokken, Perifere zenuwblokkade, Locoregionale anesthesie]
+status: concept
 ---
 
 Met regionale anesthesie verdoof je een deel van het lichaam. Het geeft uitstekende pijnstilling, minder opioïden en sneller herstel – mits veilig uitgevoerd.

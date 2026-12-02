@@ -4,6 +4,7 @@ icoon: 💉
 beschrijving: Perifeer infuus, arteriële lijn en centraal veneuze katheter – wanneer en hoe.
 volgorde: 2
 aliases: [Vasculaire toegang]
+status: concept
 ---
 
 Zonder betrouwbare vaattoegang geen veilige anesthesie: medicatie, vocht en bloedproducten moeten op elk moment de circulatie in kunnen.

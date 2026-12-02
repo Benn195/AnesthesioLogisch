@@ -4,6 +4,7 @@ beschrijving: Niet-depolariserend spierrelaxans met snel begin, op te heffen met
 tags: [spierverslapper, inductie, rsi]
 aliases: [Esmeron]
 volgorde: 2
+status: concept
 ---
 
 ## In het kort
