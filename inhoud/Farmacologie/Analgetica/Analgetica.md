@@ -1,7 +1,7 @@
 ---
 titel: Analgetica
 beschrijving: "Pijnstillers: opioïden, niet-opioïden en middelen uit de pijngeneeskunde."
-icoon: 🌙
+icoon: shield
 volgorde: 3
 status: concept
 bronnen: []

@@ -5,6 +5,12 @@ tags: [inductiemiddel, hypnoticum, sedatie, tiva]
 aliases: [Diprivan]
 volgorde: 1
 status: concept
+kernpunten: 
+  - "Inductie 1,5–2,5 mg/kg; bij ouderen en ASA III–IV fors lager en langzamer."
+  - "Bewustzijnsverlies binnen 30–60 s; snel wakker door herverdeling."
+  - "Verwacht hypotensie en apneu – houd een vasopressor en beademing klaar."
+  - "Anti-emetisch: goede keuze bij een hoog PONV-risico."
+doelgroep: [Coassistent, Anesthesiemedewerker, AIOS]
 ---
 
 ## In het kort

@@ -5,6 +5,7 @@ volgorde: 2
 aliases: [Niet-opioide analgetica]
 status: in-ontwikkeling
 bronnen: []
+icoon: pill
 ---
 ## Wat komt op deze pagina?
 

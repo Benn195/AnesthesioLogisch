@@ -1,6 +1,6 @@
 ---
 titel: Dampanesthetica
-icoon: 🌬️
+icoon: wind
 beschrijving: "Vluchtige anesthetica en lachgas: MAC, kinetiek en keuze."
 volgorde: 2
 aliases: [Inhalatie-anesthetica, Vluchtige anesthetica, Dampvormige anesthetica, Inhalatieanesthetica]

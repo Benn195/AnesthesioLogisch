@@ -1,6 +1,6 @@
 ---
 titel: Echo
-icoon: 🔊
+icoon: eye
 beschrijving: Point-of-care echografie (POCUS) voor de anesthesist – long, hart, eFAST en vena cava inferior.
 volgorde: 7
 aliases: [Echografie, POCUS, Point-of-care echo]

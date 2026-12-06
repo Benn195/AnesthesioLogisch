@@ -1,6 +1,6 @@
 ---
 titel: Airway
-icoon: 🫁
+icoon: lungs
 beschrijving: Van kinlift tot fiberoptische intubatie – alle technieken om de luchtweg vrij te maken en te beveiligen.
 volgorde: 1
 aliases: [Luchtweg, Luchtwegmanagement]

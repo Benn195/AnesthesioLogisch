@@ -1,6 +1,6 @@
 ---
 titel: Intraveneuze anesthetica
-icoon: 💉
+icoon: syringe
 beschrijving: Intraveneuze middelen voor inductie, onderhoud en sedatie.
 volgorde: 1
 aliases: [Inductiemiddelen, IV-anesthetica, Sedatie, Sedativa]

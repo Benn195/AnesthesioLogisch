@@ -1,7 +1,7 @@
 ---
 titel: Vloeistoffen
 beschrijving: "Kristalloïden en colloïden: welk infuus geef je, hoeveel en waarom?"
-icoon: 💧
+icoon: droplet
 volgorde: 8
 aliases: [Infuusvloeistoffen, Kristalloïden, Colloïden, Vochtbeleid]
 status: in-ontwikkeling

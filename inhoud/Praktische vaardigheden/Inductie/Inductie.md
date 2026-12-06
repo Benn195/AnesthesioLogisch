@@ -1,6 +1,6 @@
 ---
 titel: Inductie
-icoon: 😴
+icoon: zap
 beschrijving: "Een patiënt veilig in slaap brengen: de standaardinductie en de rapid sequence induction."
 volgorde: 5
 status: concept

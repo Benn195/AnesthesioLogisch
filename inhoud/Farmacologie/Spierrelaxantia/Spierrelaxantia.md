@@ -1,6 +1,6 @@
 ---
 titel: Spierrelaxantia
-icoon: 💪
+icoon: zap
 beschrijving: Spierverslappers voor intubatie en chirurgie, en hoe je hun effect meet.
 volgorde: 4
 aliases: [Spierverslappers, Reversal, Antagonisten]

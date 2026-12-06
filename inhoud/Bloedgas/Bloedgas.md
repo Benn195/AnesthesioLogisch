@@ -1,7 +1,7 @@
 ---
 titel: Bloedgas
 beschrijving: Een bloedgas stap voor stap lezen en interpreteren.
-icoon: 🩸
+icoon: droplet
 volgorde: 3
 status: concept
 bronnen: []

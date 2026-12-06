@@ -1,6 +1,6 @@
 ---
 titel: Praktische vaardigheden
-icoon: 🛠️
+icoon: hand
 beschrijving: "Stap voor stap de handgrepen van het vak: luchtweg, vaattoegang, echografie en regionale anesthesie."
 volgorde: 4
 aliases: [Vaardigheden]

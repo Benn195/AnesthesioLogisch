@@ -1,8 +1,8 @@
 ---
 titel: Per specialisme
 beschrijving: Bijzonderheden per chirurgisch specialisme en wat dat betekent voor patiënt en anesthesie.
-icoon: 🏥
-volgorde: 8
+icoon: hospital
+volgorde: 9
 status: concept
 bronnen: []
 ---

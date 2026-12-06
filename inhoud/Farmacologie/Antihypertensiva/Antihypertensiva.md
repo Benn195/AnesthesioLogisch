@@ -1,7 +1,7 @@
 ---
 titel: Antihypertensiva
 beschrijving: Middelen om de bloeddruk of hartfrequentie peroperatief snel te verlagen.
-icoon: 📉
+icoon: gauge
 volgorde: 6
 status: in-ontwikkeling
 bronnen: []

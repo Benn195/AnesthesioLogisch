@@ -1,7 +1,7 @@
 ---
 titel: Longfysiologie en anatomie
 beschrijving: Ademmechaniek, gasuitwisseling en wat anesthesie met de longen doet.
-icoon: 🫁
+icoon: lungs
 volgorde: 1
 aliases: [Ademhaling, Longfysiologie, Respiratoire fysiologie]
 status: in-ontwikkeling

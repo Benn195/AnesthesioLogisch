@@ -1,6 +1,6 @@
 ---
 titel: Vasopressiva en inotropica
-icoon: 📈
+icoon: gauge
 beschrijving: Middelen om de bloeddruk en de pompfunctie te ondersteunen, en wanneer je welk middel kiest.
 volgorde: 5
 aliases: [Vasopressoren, Vasoactieve middelen, Inotropica]

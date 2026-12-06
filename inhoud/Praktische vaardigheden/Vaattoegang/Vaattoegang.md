@@ -1,6 +1,6 @@
 ---
 titel: Vaattoegang
-icoon: 💉
+icoon: syringe
 beschrijving: Perifeer infuus, arteriële lijn en centraal veneuze katheter – wanneer en hoe.
 volgorde: 2
 aliases: [Vasculaire toegang]

@@ -1,6 +1,6 @@
 ---
 titel: Opioïden
-icoon: 🌙
+icoon: moon
 beschrijving: Krachtige pijnstillers die aangrijpen op de µ-opioïdreceptor.
 volgorde: 1
 aliases: [Opioiden]

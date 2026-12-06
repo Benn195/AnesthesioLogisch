@@ -1,6 +1,6 @@
 ---
 titel: Farmacologie
-icoon: 💊
+icoon: pill
 beschrijving: "De middelen die je dagelijks gebruikt, per groep: werking, indicaties, contra-indicaties en dosering."
 volgorde: 5
 status: concept

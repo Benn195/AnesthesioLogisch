@@ -1,6 +1,6 @@
 ---
 titel: Anesthetica
-icoon: 😴
+icoon: layers
 beschrijving: "Middelen die bewustzijnsverlies of gevoelloosheid geven: intraveneus, dampvormig en lokaal."
 volgorde: 2
 status: concept

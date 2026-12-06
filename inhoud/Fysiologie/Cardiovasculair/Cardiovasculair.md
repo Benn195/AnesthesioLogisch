@@ -1,7 +1,7 @@
 ---
 titel: Cardiovasculaire fysiologie
 beschrijving: Het hart als pomp en de circulatie als systeem.
-icoon: 🫀
+icoon: pulse
 volgorde: 2
 status: concept
 bronnen: []

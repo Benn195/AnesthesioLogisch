@@ -1,7 +1,7 @@
 ---
 titel: Bijzondere patiëntgroepen
 beschrijving: "Kinderen, zwangeren en patiënten met obesitas: wat is anders?"
-icoon: 👥
+icoon: users
 volgorde: 10
 status: in-ontwikkeling
 bronnen: []

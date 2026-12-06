@@ -1,7 +1,7 @@
 ---
 titel: Beademing
 beschrijving: Het anesthesietoestel, de beademingsmonitor, modi en instellingen – van knop tot curve.
-icoon: 🌬️
+icoon: wind
 volgorde: 2
 status: concept
 bronnen: []

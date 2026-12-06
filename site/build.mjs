@@ -7,9 +7,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { createMarkdown } from './lib/markdown.mjs';
-import { layout, artikel, kaartLijst } from './lib/templates.mjs';
+import { layout, artikel, kaartLijst, hoofdstuk, startpagina } from './lib/templates.mjs';
 import { ANIMATIES } from './lib/animaties.mjs';
-import { escapeHtml, slugify, stripHtml, formatDatum } from './lib/util.mjs';
+import { escapeHtml, slugify, stripHtml } from './lib/util.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -21,7 +21,7 @@ const SITE = {
   naam: 'AnesthesioLogisch',
   slogan: 'Anesthesiologie, logisch uitgelegd',
   beschrijving:
-    'Dé centrale kennisbank voor studenten anesthesiologie: heldere uitleg, interactieve animaties en alles op één plek.',
+    'Een vrij toegankelijk leerplatform voor iedereen die met anesthesie leert of werkt: interactieve artikelen, simulaties, calculators en klinische casussen.',
   disclaimer:
     'AnesthesioLogisch is bedoeld voor onderwijs. Doseringen en adviezen zijn indicatief; volg altijd de lokale protocollen, het Farmacotherapeutisch Kompas en de aanwijzingen van je supervisor.',
   versie: Date.now().toString(36),
@@ -187,8 +187,22 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
     await fs.writeFile(dest, html);
   };
 
+  const topNode = (naam) => tree.find((n) => n.type === 'map' && n.title.toLowerCase().startsWith(naam));
+  const calcNode = topNode('calculators');
+  const casusNode = topNode('klinische casussen') || topNode('casussen');
+  const topLinksVoor = (page) => {
+    const binnen = (node) => node && page.dirs?.[0] === node.path;
+    return [
+      { titel: 'Interactief', url: base + 'interactief/', icoon: 'sparkles', actief: page.id === '__interactief' },
+      calcNode && { titel: 'Calculators', url: calcNode.url, icoon: 'calculator', actief: binnen(calcNode) },
+      casusNode && { titel: 'Casussen', url: casusNode.url, icoon: 'clipboard', actief: binnen(casusNode) },
+    ].filter(Boolean);
+  };
+
   const pageShell = (page, bodyHtml, opts = {}) =>
     layout({
+      soort: opts.soort || (page.isHome ? 'home' : 'pagina'),
+      topLinks: topLinksVoor(page),
       site: SITE,
       base,
       page,
@@ -210,6 +224,18 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
     return crumbs;
   };
 
+  // Interactieve tools voor de startpagina
+  const ANIM_ICOON = { monitor: 'monitor', hart: 'heart', inductie: 'zap', capnografie: 'wind', zuurstofcurve: 'droplet' };
+  const homeTools = () => {
+    const lijst = ANIMATIES.map((a) => {
+      const pg = pages.find((x) => !x.isHome && x.env.animaties.has(a.naam));
+      return { titel: a.titel, beschrijving: a.beschrijving, icoon: ANIM_ICOON[a.naam] || 'sparkles', url: pg ? pg.url : base + 'interactief/#' + a.naam, actie: 'Probeer het' };
+    });
+    if (calcNode) lijst.push({ titel: 'Calculators', beschrijving: calcNode.description || 'Dosering, gewicht, beademing en risicoscores.', icoon: 'calculator', url: calcNode.url, actie: 'Bereken' });
+    if (casusNode) lijst.push({ titel: 'Klinische casussen', beschrijving: casusNode.description || 'Oefen klinisch redeneren stap voor stap.', icoon: 'clipboard', url: casusNode.url, actie: 'Start een casus' });
+    return lijst;
+  };
+
   // ---------- 5. Pagina's schrijven ----------
   const recent = [...pages].filter((p) => !p.isHome).sort((a, b) => (a.updated < b.updated ? 1 : -1));
   const animPages = pages.filter((p) => p.env.animaties.size > 0 && !p.isHome);
@@ -217,14 +243,39 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
   for (const p of pages) {
     markCurrent(tree, p.id);
     if (p.isHome) {
-      await write(p.outFile, pageShell(p, renderHome(p, tree, animPages, recent.filter((r) => r.status !== 'in-ontwikkeling').slice(0, 6), base), { animaties: p.env.animaties.size > 0, rekenhulpen: p.env.rekenhulpen }));
+      const doelgroepen = (Array.isArray(p.fm.doelgroepen) ? p.fm.doelgroepen : []).map((d) => ({
+        naam: String(d.naam || ''),
+        icoon: d.icoon,
+        tekst: d.tekst || '',
+        paginas: toList(d.paginas || d.start || [])
+          .map((naam) => {
+            const hit = resolve(naam);
+            if (!hit?.page) warnings.push(`Startpagina: doelgroep "${d.naam}" verwijst naar onbekende pagina "${naam}"`);
+            return hit?.page;
+          })
+          .filter(Boolean),
+      }));
+      const body = startpagina({
+        page: p,
+        base,
+        hoofdstukken: tree.filter((n) => n.type === 'map'),
+        tools: homeTools(),
+        doelgroepen,
+        recent: recent.filter((r) => r.status !== 'in-ontwikkeling').slice(0, 6),
+      });
+      await write(p.outFile, pageShell(p, body, { soort: 'home', animaties: p.env.animaties.size > 0, rekenhulpen: p.env.rekenhulpen }));
       continue;
     }
-    let html = p.html;
     if (p.isFolderNote) {
       const node = folderMap.get(p.dirs.join('/'));
-      if (node) html += folderListing(node);
+      if (node) {
+        const i = flat.indexOf(p);
+        const body = hoofdstuk({ node, page: p, html: p.html, breadcrumbs: breadcrumbsFor(p), prevNext: { prev: flat[i - 1], next: flat[i + 1] } });
+        await write(p.outFile, pageShell(p, body, { soort: 'hoofdstuk', animaties: p.env.animaties.size > 0, rekenhulpen: p.env.rekenhulpen }));
+        continue;
+      }
     }
+    const html = p.html;
     const i = flat.indexOf(p);
     const body = artikel({
       page: p,
@@ -242,8 +293,8 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
     if (node.page) continue;
     const fake = { id: '__map:' + node.path, title: node.title, tags: [], dirs: node.path.split('/'), isFolderNote: true, url: node.url };
     markCurrent(tree, fake.id);
-    const body = artikel({ page: fake, html: folderListing(node), breadcrumbs: breadcrumbsFor(fake), backlinks: [], prevNext: {}, tagUrl });
-    await write(node.url.slice(base.length) + 'index.html', pageShell(fake, body));
+    const body = hoofdstuk({ node, html: '', breadcrumbs: breadcrumbsFor(fake) });
+    await write(node.url.slice(base.length) + 'index.html', pageShell(fake, body, { soort: 'hoofdstuk' }));
   }
 
   // Interactieve modules
@@ -253,7 +304,7 @@ export async function build({ base = normalizeBase(process.env.BASE_PATH), quiet
     let html = '';
     for (const a of ANIMATIES) {
       const gebruikt = animPages.filter((p) => p.env.animaties.has(a.naam));
-      html += `<h2 id="${a.naam}">${a.icoon} ${escapeHtml(a.titel)}</h2><p>${escapeHtml(a.beschrijving)}</p>
+      html += `<h2 id="${a.naam}">${escapeHtml(a.titel)}</h2><p>${escapeHtml(a.beschrijving)}</p>
 <${a.element}></${a.element}>
 ${gebruikt.length ? `<p class="gebruikt-in">Meer uitleg: ${gebruikt.map((p) => `<a href="${p.url}">${escapeHtml(p.title)}</a>`).join(', ')}</p>` : ''}`;
     }
@@ -310,67 +361,6 @@ ${gebruikt.length ? `<p class="gebruikt-in">Meer uitleg: ${gebruikt.map((p) => `
 }
 
 // ---------------------------------------------------------------------------
-
-function renderHome(p, tree, animPages, recent, base) {
-  const mappen = tree.filter((n) => n.type === 'map');
-  const usedAnims = ANIMATIES.map((a) => ({ a, page: animPages.find((pg) => pg.env.animaties.has(a.naam)) }));
-  return `<section class="hero">
-  <div class="hero-tekst">
-    <p class="hero-label">Kennisbank anesthesiologie</p>
-    <h1>${escapeHtml(p.fm.kop || 'Anesthesiologie, logisch uitgelegd.')}</h1>
-    <p class="hero-intro">${escapeHtml(p.description || SITE.beschrijving)}</p>
-    <button class="hero-zoek" type="button" data-zoek-open><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Zoek bijvoorbeeld “propofol” of “capnografie”</span><kbd>Ctrl K</kbd></button>
-  </div>
-  <div class="hero-visual" aria-hidden="true">
-    <svg viewBox="0 0 400 220" class="hero-ecg">
-      <defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".3" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>
-      <path class="hero-lijn" d="M0 130 H60 l10 -12 l10 12 H110 l8 10 l14 -100 l14 120 l10 -30 H200 q20 -30 40 0 H270 l10 -12 l10 12 H320 l8 10 l14 -100 l14 120 l10 -30 H400" fill="none" stroke="url(#hg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </div>
-</section>
-${
-  mappen.length
-    ? `<section class="home-sectie"><h2>Onderwerpen</h2><div class="kaarten">${mappen
-        .map(
-          (n) => `<a class="kaart" href="${n.url}">
-      <span class="kaart-icoon">${escapeHtml(n.icoon || '📁')}</span>
-      <strong>${escapeHtml(n.title)}</strong>
-      ${n.description ? `<span>${escapeHtml(n.description)}</span>` : ''}
-      <small>${countPages(n)} pagina${countPages(n) === 1 ? '' : "'s"}</small>
-    </a>`,
-        )
-        .join('')}</div></section>`
-    : ''
-}
-<section class="home-sectie"><h2>Interactief leren</h2><p class="sectie-intro">Geen droge theorie: zie wat er gebeurt op de monitor, in het hart en tijdens de inductie.</p>
-  <div class="kaarten anim-kaarten">${usedAnims
-    .map(
-      ({ a, page }) => `<a class="kaart anim-kaart" href="${page ? page.url : base + 'interactief/#' + a.naam}">
-    <span class="kaart-icoon">${a.icoon}</span><strong>${escapeHtml(a.titel)}</strong><span>${escapeHtml(a.beschrijving)}</span><small>Probeer het →</small></a>`,
-    )
-    .join('')}</div>
-</section>
-<section class="home-sectie home-grid">
-  <div class="prose">${p.html}</div>
-  <aside class="recent"><h2>Recent bijgewerkt</h2><ul>${recent
-    .map((r) => `<li><a href="${r.url}">${escapeHtml(r.title)}</a><span>${formatDatum(r.updated)}</span></li>`)
-    .join('')}</ul></aside>
-</section>`;
-}
-
-function countPages(node) {
-  return node.children.reduce((n, c) => n + (c.type === 'map' ? countPages(c) + (c.page ? 1 : 0) : 1), 0);
-}
-
-function folderListing(node) {
-  const items = node.children.map((c) =>
-    c.type === 'map'
-      ? { url: c.url, title: c.title, description: c.description, icoon: c.icoon || '📁' }
-      : { url: c.page.url, title: c.page.title, description: c.page.description, icoon: c.page.icoon, status: c.page.status },
-  );
-  if (!items.length) return '';
-  return `<h2 id="in-deze-map">In dit onderdeel</h2>${kaartLijst(items)}`;
-}
 
 function buildTree(pages, base) {
   const root = { children: [] };

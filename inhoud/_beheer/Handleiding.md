@@ -45,6 +45,8 @@ Bovenaan elke notitie staan **eigenschappen** (in Obsidian: *Properties*). Ze zi
 | `gecontroleerd_door` | Wie de pagina medisch heeft gecontroleerd | `A. Bakker, anesthesioloog` |
 | `gecontroleerd_op` | Datum van de controle | `2027-01-15` |
 | `concept` | `true` = helemaal níet publiceren | `true` |
+| `kernpunten` | 3–5 kernpunten, bovenaan de pagina in een opvallend kader | zie hieronder |
+| `doelgroep` | Voor wie de pagina vooral bedoeld is | `[Coassistent, AIOS]` |
 
 ### Controlestatus
 
@@ -156,6 +158,34 @@ bmi
 ````
 
 Beschikbaar: `dosering`, `gewicht`, `teugvolume`, `qtc`, `map`, `bmi`, `stopbang`, `apfel`, `chadsvasc`.
+
+### Klinische casus
+
+Een casus wordt op de site een stapsgewijze, interactieve casus met een mini-monitor. Stappen scheid je met `---`:
+
+````
+```casus
+titel: Hypotensie na inductie
+patiënt: Man, 74 jaar, hypertensie (lisinopril).
+---
+stap: Drie minuten na de inductie zie je dit:
+monitor: HF 56 | NIBD 76/40 | MAP 52 | SpO₂ 99%
+vraag: Wat is je eerste keuze?
+- [ ] Fenylefrine
+- [x] Efedrine
+uitleg: De hartfrequentie is laag, dus efedrine.
+---
+leerpunten: Eerste leerpunt | Tweede leerpunt
+```
+````
+
+### Kernpunten bovenaan een pagina
+
+```yaml
+kernpunten:
+  - "Inductie 1,5–2,5 mg/kg."
+  - "Verwacht hypotensie en apneu."
+```
 
 ### Stroomschema
 

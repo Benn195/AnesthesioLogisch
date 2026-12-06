@@ -5,6 +5,11 @@ tags: [airway, vaardigheid, intubatie]
 aliases: [Endotracheale intubatie, Laryngoscopie]
 volgorde: 8
 status: concept
+kernpunten: 
+  - "Bereid voor met SOAP-ME en heb altijd een plan B, C en D."
+  - "Til in de richting van het handvat – niet kantelen op de tanden."
+  - "Bevestig de ligging met capnografie; noteer de tubediepte en cuffdruk 20–30 cmH₂O."
+  - "Maximaal 3 (+1) pogingen; daarna oxygeneren via een supraglottisch device."
 ---
 
 ## Indicaties

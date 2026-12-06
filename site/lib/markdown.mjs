@@ -263,6 +263,7 @@ export function createMarkdown(ctx) {
     if (lang === 'animatie' || lang === 'animation') return renderAnimatie(t.content, env);
     if (lang === 'quiz') return renderQuiz(t.content, md, env);
     if (lang === 'rekenhulp' || lang === 'calculator') return renderRekenhulp(t.content, env);
+    if (lang === 'casus') return renderCasus(t.content, md, env);
     if (lang === 'mermaid') {
       env.mermaid = true;
       return `<pre class="mermaid">${escapeHtml(t.content)}</pre>\n`;
@@ -308,13 +309,82 @@ function renderRekenhulp(content, env) {
   return `<al-rekenhulp type="${def.naam}"><noscript>Deze rekenhulp heeft JavaScript nodig.</noscript></al-rekenhulp>\n`;
 }
 
+// ```casus
+// titel: Hypotensie na inductie
+// patiënt: Man, 72 jaar ...
+// ---
+// stap: Wat er gebeurt.
+// monitor: HF 58 | NIBD 72/38 | SpO₂ 99% | EtCO₂ 4,6
+// vraag: Wat doe je?
+// - [ ] fout
+// - [x] goed
+// uitleg: toelichting
+// ---
+// leerpunten: punt 1 | punt 2
+// ```
+const MONITOR_KLEUR = [
+  [/^(hf|hr|pols)/i, 'c-ecg'],
+  [/^(spo|sat)/i, 'c-pleth'],
+  [/^(nibd|nibp|abp|rr|bd|map)/i, 'c-abp'],
+  [/^(etco|co2|af)/i, 'c-co2'],
+];
+function renderCasus(content, md, env) {
+  const blokken = content.split(/^\s*---\s*$/m).map((b) => b.trim()).filter(Boolean);
+  if (!blokken.length) return '';
+  const kv = (blok) => {
+    const uit = { rest: [] };
+    for (const regel of blok.split('\n')) {
+      const m = /^(titel|patiënt|patient|setting|stap|monitor|leerpunten)\s*:\s*(.*)$/i.exec(regel.trim());
+      if (m) uit[m[1].toLowerCase().replace('patient', 'patiënt')] = m[2];
+      else uit.rest.push(regel);
+    }
+    uit.rest = uit.rest.join('\n').trim();
+    return uit;
+  };
+  const kop = kv(blokken[0]);
+  const stappen = blokken.slice(1).map(kv);
+  env.casus = true;
+  const monitor = (tekst) =>
+    `<div class="casus-monitor">${tekst
+      .split('|')
+      .map((x) => x.trim())
+      .filter(Boolean)
+      .map((x) => {
+        const [label, ...w] = x.split(/\s+/);
+        const kleur = (MONITOR_KLEUR.find(([re]) => re.test(label)) || [null, ''])[1];
+        return `<span class="${kleur}"><small>${escapeHtml(label)}</small><b>${escapeHtml(w.join(' '))}</b></span>`;
+      })
+      .join('')}</div>`;
+  const echteStappen = stappen.filter((s) => !s.leerpunten || s.stap || s.rest);
+  const leerpunten = stappen.find((s) => s.leerpunten)?.leerpunten;
+  const html = echteStappen
+    .map((s, i) => {
+      const vraag = s.rest && /vraag\s*:/i.test(s.rest) ? renderQuiz(s.rest, md, env, 'Wat doe je?') : s.rest ? md.render(s.rest, env) : '';
+      return `<li class="casus-stap" data-stap="${i}"${i ? ' hidden' : ''}>
+  <div class="casus-stap-kop"><span class="casus-nr">${i + 1}</span><span>Stap ${i + 1} van ${echteStappen.length}</span></div>
+  ${s.stap ? `<p class="casus-tekst">${md.renderInline(s.stap, env)}</p>` : ''}
+  ${s.monitor ? monitor(s.monitor) : ''}
+  ${vraag}
+  <button type="button" class="knop casus-verder" hidden>${i < echteStappen.length - 1 ? 'Volgende stap' : 'Afronden'} →</button>
+</li>`;
+    })
+    .join('');
+  return `<div class="casus">
+  <div class="casus-kop"><span class="al-label">Klinische casus</span><h4>${escapeHtml(kop.titel || 'Casus')}</h4><button type="button" class="al-knop casus-opnieuw">↺ Opnieuw</button></div>
+  ${kop['patiënt'] ? `<div class="casus-patient"><b>Patiënt</b> ${md.renderInline(kop['patiënt'], env)}</div>` : ''}
+  ${kop.setting ? `<div class="casus-patient"><b>Situatie</b> ${md.renderInline(kop.setting, env)}</div>` : ''}
+  <ol class="casus-stappen">${html}</ol>
+  ${leerpunten ? `<div class="casus-einde" hidden><h5>Leerpunten</h5><ul>${leerpunten.split('|').map((l) => `<li>${md.renderInline(l.trim(), env)}</li>`).join('')}</ul></div>` : '<div class="casus-einde" hidden><h5>Casus afgerond</h5></div>'}
+</div>\n`;
+}
+
 // ```quiz
 // Vraag: Welke ...?
 // - [ ] fout antwoord
 // - [x] goed antwoord
 // Uitleg: optionele toelichting
 // ```
-function renderQuiz(content, md, env) {
+function renderQuiz(content, md, env, label = 'Test jezelf') {
   const vragen = [];
   let cur = null;
   for (const raw of content.split('\n')) {
@@ -340,7 +410,7 @@ function renderQuiz(content, md, env) {
     .map((v, i) => {
       const meer = v.opties.filter((o) => o.goed).length > 1;
       return `<div class="quiz-vraag" data-meer="${meer ? 1 : 0}">
-  <p class="quiz-tekst"><span class="quiz-nr">${vragen.length > 1 ? `Vraag ${i + 1}` : 'Test jezelf'}</span>${md.renderInline(v.vraag, env)}${meer ? ' <em class="quiz-hint">(meerdere antwoorden goed)</em>' : ''}</p>
+  <p class="quiz-tekst"><span class="quiz-nr">${vragen.length > 1 ? `Vraag ${i + 1}` : label}</span>${md.renderInline(v.vraag, env)}${meer ? ' <em class="quiz-hint">(meerdere antwoorden goed)</em>' : ''}</p>
   <ul class="quiz-opties">${v.opties
     .map((o) => `<li><button type="button" class="quiz-optie" data-goed="${o.goed ? 1 : 0}">${md.renderInline(o.tekst, env)}</button></li>`)
     .join('')}</ul>

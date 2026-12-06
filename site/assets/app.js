@@ -190,6 +190,7 @@
       const uitslag = `<span class="uitslag" style="color:var(${goed ? '--groen' : '--rood'})">${goed ? 'Goed!' : 'Helaas.'}</span>`;
       uitleg.innerHTML = uitslag + uitleg.innerHTML;
       uitleg.hidden = false;
+      v.dispatchEvent(new CustomEvent('al-quiz-klaar', { bubbles: true }));
       const check = $('.quiz-check', v);
       if (check) check.remove();
     };
@@ -208,6 +209,59 @@
       afronden(goed);
     });
   });
+
+  // ---------- Klinische casussen ----------
+  $$('.casus').forEach((c) => {
+    const stappen = $$('.casus-stap', c);
+    const einde = $('.casus-einde', c);
+    const toonVerder = (stap) => {
+      const knop = $('.casus-verder', stap);
+      if (knop) knop.hidden = false;
+    };
+    stappen.forEach((stap, i) => {
+      if (!$('.quiz-vraag', stap)) toonVerder(stap);
+      stap.addEventListener('al-quiz-klaar', () => toonVerder(stap));
+      $('.casus-verder', stap)?.addEventListener('click', (e) => {
+        e.currentTarget.hidden = true;
+        const volgende = stappen[i + 1] || einde;
+        if (volgende) {
+          volgende.hidden = false;
+          volgende.classList.add('verschijn');
+          volgende.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      });
+    });
+    $('.casus-opnieuw', c)?.addEventListener('click', () => location.reload());
+  });
+
+  // ---------- Doelgroepkeuze op de startpagina ----------
+  const dgKnoppen = $$('.dg-knop');
+  if (dgKnoppen.length) {
+    const kies = (i) => {
+      dgKnoppen.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.dg === String(i))));
+      $$('[data-dg-paneel]').forEach((p) => (p.hidden = p.dataset.dgPaneel !== String(i)));
+      try {
+        localStorage.setItem('al-doelgroep', String(i));
+      } catch (e) {}
+    };
+    dgKnoppen.forEach((b) => b.addEventListener('click', () => kies(b.dataset.dg)));
+    try {
+      const opgeslagen = localStorage.getItem('al-doelgroep');
+      if (opgeslagen && dgKnoppen.some((b) => b.dataset.dg === opgeslagen)) kies(opgeslagen);
+    } catch (e) {}
+  }
+
+  // ---------- Leesvoortgang ----------
+  const balk = $('.leesvoortgang i');
+  if (balk) {
+    const zet = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      balk.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`;
+    };
+    addEventListener('scroll', zet, { passive: true });
+    zet();
+  }
 
   // ---------- Mermaid-diagrammen (alleen laden als ze op de pagina staan) ----------
   if (document.querySelector('pre.mermaid')) {

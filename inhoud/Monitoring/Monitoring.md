@@ -1,6 +1,6 @@
 ---
 titel: Monitoring
-icoon: 📈
+icoon: activity
 beschrijving: Wat de OK-monitor je vertelt – per onderdeel uitgelegd, met streefwaarden.
 volgorde: 1
 status: concept

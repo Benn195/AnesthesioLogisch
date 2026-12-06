@@ -1,6 +1,6 @@
 ---
 titel: Regionale anesthesie
-icoon: 🎯
+icoon: target
 beschrijving: Echogeleide zenuw- en fasciale blokken – veiligheid, lokaal anesthetica en de belangrijkste blokken.
 volgorde: 4
 aliases: [Zenuwblokken, Perifere zenuwblokkade, Locoregionale anesthesie]

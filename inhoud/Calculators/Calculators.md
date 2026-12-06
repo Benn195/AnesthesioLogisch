@@ -1,8 +1,8 @@
 ---
 titel: Calculators
-icoon: 🧮
+icoon: calculator
 beschrijving: Rekenhulpen voor dosering, gewicht, beademing en risicoscores – snel en met uitleg.
-volgorde: 9
+volgorde: 10
 aliases: [Rekenhulpen, Rekenen]
 status: concept
 ---

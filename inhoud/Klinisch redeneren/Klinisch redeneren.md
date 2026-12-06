@@ -1,7 +1,7 @@
 ---
 titel: Klinisch redeneren
 beschrijving: "Handreikingen: wat betekent een aandoening of medicatie voor de anesthesie?"
-icoon: 🧠
+icoon: brain
 volgorde: 7
 status: concept
 bronnen: []

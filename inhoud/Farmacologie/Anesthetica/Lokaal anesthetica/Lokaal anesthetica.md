@@ -1,7 +1,7 @@
 ---
 titel: Lokaal anesthetica
 beschrijving: Werking, soorten, maximale doses en toxiciteit van lokaal anesthetica.
-icoon: 🎯
+icoon: target
 volgorde: 3
 aliases: [Lokale anesthetica, LA]
 status: in-ontwikkeling

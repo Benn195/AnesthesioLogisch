@@ -1,7 +1,7 @@
 ---
 titel: Anti-emetica
 beschrijving: Middelen tegen postoperatieve misselijkheid en braken (PONV).
-icoon: 🤢
+icoon: shield
 volgorde: 7
 aliases: [PONV-profylaxe, Anti-emetica]
 status: in-ontwikkeling

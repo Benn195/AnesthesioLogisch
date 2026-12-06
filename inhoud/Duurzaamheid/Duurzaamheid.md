@@ -1,8 +1,8 @@
 ---
 titel: Duurzaamheid en Planetary Health
 beschrijving: De zorg draagt bij aan klimaatverandering – en de anesthesie kan veel verschil maken.
-icoon: 🌍
-volgorde: 10
+icoon: leaf
+volgorde: 11
 aliases: [Planetary Health, Duurzame anesthesie]
 status: concept
 bronnen: []

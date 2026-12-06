@@ -1,6 +1,6 @@
 ---
 titel: Fysiologie
-icoon: 🫀
+icoon: heart
 beschrijving: Hoe het lichaam werkt – en wat anesthesie daaraan verandert.
 volgorde: 6
 status: concept

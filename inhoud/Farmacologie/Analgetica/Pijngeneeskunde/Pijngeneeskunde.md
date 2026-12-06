@@ -5,6 +5,7 @@ volgorde: 3
 aliases: [Pijnbehandeling, Chronische pijn]
 status: in-ontwikkeling
 bronnen: []
+icoon: brain
 ---
 ## Wat komt op deze pagina?
 

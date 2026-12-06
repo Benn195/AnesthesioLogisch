@@ -5,6 +5,10 @@ tags: [monitoring, ventilatie, luchtweg]
 aliases: [Capnogram, EtCO2]
 volgorde: 4
 status: concept
+kernpunten: 
+  - "Blijvende CO₂-curves zijn de gouden standaard voor tubeligging: no trace = wrong place."
+  - "Normale EtCO₂ 4,5–5,5 kPa, ca. 0,3–0,7 kPa lager dan de PaCO₂."
+  - "Haaienvin = obstructie; plotse daling = minder circulatie of een technisch probleem."
 ---
 
 ## Waarom capnografie?
