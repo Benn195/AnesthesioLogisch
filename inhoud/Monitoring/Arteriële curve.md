@@ -59,6 +59,12 @@ De **MAP** blijft bij een slecht gedempte curve meestal betrouwbaar.
 
 Bij overdrukbeademing verandert de **polsdruk** (systolisch − diastolisch) met de ademhaling. Hoe groter die variatie, hoe groter de kans dat het hart op extra vocht reageert (**vullingsresponsiviteit**).
 
+Waarom? Tijdens de inademing duwt de beademing de veneuze terugstroom omlaag (minder preload). Zit het hart op het **steile deel** van de Frank-Starling-curve, dan daalt het slagvolume daardoor flink – grote PPV. Zit het op het **vlakke deel**, dan verandert het slagvolume nauwelijks – kleine PPV. Probeer het zelf:
+
+```animatie
+starling
+```
+
 **PPV (%) = (PP<sub>max</sub> − PP<sub>min</sub>) ÷ gemiddelde van PP<sub>max</sub> en PP<sub>min</sub> × 100%**
 
 | PPV | Interpretatie |

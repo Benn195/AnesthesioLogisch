@@ -18,7 +18,12 @@ bronnen:
 
 ## Elektroden plakken
 
-Op de OK gebruik je meestal een **5-afleidingen-ECG**: vier ledematenelektroden en één borstelektrode.
+Op de OK gebruik je meestal een **5-afleidingen-ECG**: vier ledematenelektroden en één borstelektrode. Wissel hieronder tussen 3, 5 en 12 afleidingen, en tik op een elektrode voor de precieze plaats.
+
+```animatie
+elektroden
+afleidingen: 5
+```
 
 | Elektrode | Plaats | Kleur (IEC, Europa) |
 |---|---|---|
@@ -54,6 +59,12 @@ Kijk bij elke verandering in een vaste volgorde:
 > Diathermie, beweging en losse elektroden geven artefacten die op ritmestoornissen lijken. Voel een pols, kijk naar de plethysmografie- en de arteriële curve: is er nog een output?
 
 ## Ritmestoornissen die je op de OK vaak ziet
+
+Bekijk elk ritme op een lopende ECG-strook. Zet de **oefenmodus** aan om jezelf te testen: welk ritme zie je?
+
+```animatie
+ritmes
+```
 
 | Ritme | Herkenning | Veelvoorkomende oorzaken op de OK |
 |---|---|---|

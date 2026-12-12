@@ -24,6 +24,12 @@ De **plethysmografiecurve** (pleth) laat dat pulserende signaal zien. Een mooie,
 
 ## Waar plaats je de sensor?
 
+Klik op een plek voor de uitleg.
+
+```animatie
+sensorplaats
+```
+
 | Plaats | Wanneer | Let op |
 |---|---|---|
 | **Vinger** (eerste keus) | Standaard | Wijs-, middel- of ringvinger van een goed doorbloede hand. Zender (rode lamp) **recht tegenover** de detector |

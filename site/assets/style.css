@@ -647,3 +647,54 @@ details.callout[open] summary.callout-kop::after { content: '−'; }
   .rh-body { grid-template-columns: 1fr; }
   .rh-invoer { border-right: 0; border-bottom: 1px solid var(--rand); }
 }
+
+/* --- Sensorplaatsen --- */
+.sp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 16px 16px 4px; }
+.sp-kaart {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px;
+  border-radius: 12px; border: 1.5px solid var(--rand); background: var(--bg); color: var(--tekst); font: inherit; cursor: pointer;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.sp-kaart:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sp-kaart[aria-selected='true'] { border-color: var(--accent); background: var(--accent-zacht); }
+.sp-kaart strong { font-size: 14px; text-align: center; }
+.sp-kaart small { font-size: 12px; color: var(--tekst-3); text-align: center; }
+.sp-svg { width: 64px; height: 64px; fill: none; stroke: var(--tekst-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sp-svg .s-accent { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 15%, transparent); }
+.sp-svg .s-vul { fill: #e0333f; stroke: none; }
+.sp-svg .s-kabel { stroke: var(--tekst-3); stroke-dasharray: 2 3; }
+@media (max-width: 640px) { .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- Elektroden --- */
+.el-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.el-svg { width: 100%; max-width: 360px; margin: 0 auto; display: block; padding: 8px; }
+.el-romp { fill: color-mix(in srgb, #f2c4a2 35%, var(--bg-2)); stroke: var(--rand-sterk, var(--rand)); stroke-width: 2; }
+.el-bot { fill: none; stroke: color-mix(in srgb, var(--tekst-3) 55%, transparent); stroke-width: 3; stroke-linecap: round; }
+.el-rib { fill: none; stroke: color-mix(in srgb, var(--tekst-3) 30%, transparent); stroke-width: 2.5; stroke-linecap: round; }
+.el-tekst { fill: var(--tekst-3); font-size: 11px; font-family: var(--font); }
+.el-punt { cursor: pointer; outline: none; }
+.el-punt circle { transition: r .15s; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 25%)); }
+.el-punt:hover circle, .el-punt:focus circle, .el-punt.actief circle { r: 16; }
+.el-info { padding: 16px 24px; }
+.el-info h5 { margin: 0 0 8px; font-size: 17px; }
+.el-uitleg { margin: 0 0 16px; color: var(--tekst-2); font-size: 15px; }
+.el-detail { padding: 12px 16px; border-radius: 12px; background: var(--bg-3); font-size: 14px; }
+.el-detail strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.el-detail span { color: var(--tekst-2); }
+@media (max-width: 700px) { .el-wrap { grid-template-columns: 1fr; } .el-svg { max-width: 300px; } }
+
+/* --- Ritmes --- */
+.rt-papier { position: relative; height: 180px; margin: 12px 16px 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--rand); }
+.rt-papier canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rt-hf { font-weight: 500; color: var(--tekst-3); font-size: 14px; margin-left: 6px; }
+.al-chip.goed { background: color-mix(in srgb, var(--groen) 15%, var(--bg)); border-color: var(--groen); color: var(--groen); }
+.al-chip.fout { background: color-mix(in srgb, var(--rood) 12%, var(--bg)); border-color: var(--rood); color: var(--rood); text-decoration: line-through; }
+.rt-volgende { margin-top: 8px; }
+
+/* --- Frank-Starling --- */
+.fs-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px 0; }
+.fs-curve, .fs-art { position: relative; height: 240px; border-radius: 12px; overflow: hidden; }
+.fs-curve { border: 1px solid var(--rand); background: var(--bg-2); }
+.fs-curve canvas, .fs-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fs-let { padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--oranje) 10%, var(--bg-2)); }
+@media (max-width: 700px) { .fs-grid { grid-template-columns: 1fr; } .fs-curve, .fs-art { height: 200px; } }
