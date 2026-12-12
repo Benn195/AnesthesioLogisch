@@ -1376,6 +1376,568 @@
     }
   }
 
-  const defs = { 'al-monitor': AlMonitor, 'al-hart': AlHart, 'al-inductie': AlInductie, 'al-capnogram': AlCapnogram, 'al-o2curve': AlO2Curve };
+  // =====================================================================
+  // 6. Sensorplaatsen voor de pulsoximeter
+  // =====================================================================
+  const SENSOREN = [
+    {
+      id: 'vinger', naam: 'Vinger', label: 'Eerste keus',
+      svg: '<path d="M30 76V30a10 10 0 0 1 20 0v46"/><rect x="25" y="14" width="30" height="26" rx="10" class="s-accent"/><path d="M40 40v8" class="s-accent"/><path d="M40 48c0 10 8 14 18 14" class="s-kabel"/>',
+      wanneer: 'Standaard. Wijs-, middel- of ringvinger van een goed doorbloede hand.',
+      letop: 'Zender (rode lamp) recht tegenover de detector. Niet aan de arm met de bloeddrukmanchet en niet te strak.',
+    },
+    {
+      id: 'oor', naam: 'Oorlel', label: 'Bij koude handen',
+      svg: '<path d="M52 18c-12-6-28 2-28 20 0 10 6 14 6 22 0 8 4 14 12 14 6 0 9-5 9-10"/><path d="M42 30c-6 0-9 6-6 12"/><rect x="40" y="56" width="16" height="16" rx="5" class="s-accent"/><path d="M56 64c8 0 12 4 14 10" class="s-kabel"/>',
+      wanneer: 'Koude extremiteiten of vasoconstrictie. De oorlel reageert sneller op veranderingen dan de vinger.',
+      letop: 'Alleen met een speciale oorclipsensor – gebruik nooit een vingerclip op het oor.',
+    },
+    {
+      id: 'voorhoofd', naam: 'Voorhoofd of neusbrug', label: 'Bij shock',
+      svg: '<path d="M14 70c0-30 12-52 26-52s26 22 26 52"/><rect x="14" y="34" width="52" height="12" rx="6" class="s-accent"/><circle cx="40" cy="40" r="3" class="s-vul"/><path d="M40 34c0-10 6-16 14-18" class="s-kabel"/>',
+      wanneer: 'Ernstige shock of slechte perifere circulatie: het hoofd blijft het langst goed doorbloed.',
+      letop: 'Gebruik een reflectiesensor die voor het voorhoofd of de neusbrug bedoeld is, met een hoofdband voor goed contact.',
+    },
+    {
+      id: 'voet', naam: 'Teen of voet', label: 'Kinderen en neonaten',
+      svg: '<path d="M26 14v34c0 12 6 18 18 18h16c6 0 8-4 8-8s-4-8-10-8H44c-4 0-6-2-6-6V14"/><rect x="40" y="46" width="12" height="22" rx="4" class="s-accent"/><path d="M46 46c0-12 6-18 16-20" class="s-kabel"/>',
+      wanneer: 'Bij neonaten en kleine kinderen (zijkant van de voet of de hand), of als de handen niet bereikbaar zijn.',
+      letop: 'Kies de juiste maat sensor. Bij volwassenen reageert de teen het traagst op veranderingen.',
+    },
+  ];
+
+  class AlSensorplaats extends HTMLElement {
+    connectedCallback() {
+      if (this._klaar) return;
+      this._klaar = true;
+      this.innerHTML = `
+<div class="al-kaart">
+  <div class="al-kop"><span class="al-label">Interactief</span><h4>Waar plaats je de saturatiesensor?</h4></div>
+  <div class="sp-grid" role="tablist">${SENSOREN.map(
+    (s, i) => `<button type="button" class="sp-kaart" role="tab" data-i="${i}" aria-selected="${i === 0}">
+      <svg viewBox="0 0 80 80" class="sp-svg" aria-hidden="true">${s.svg}</svg>
+      <strong>${s.naam}</strong><small>${s.label}</small></button>`,
+  ).join('')}</div>
+  <div class="al-uitleg sp-uitleg" aria-live="polite"></div>
+</div>`;
+      const toon = (i) => {
+        const s = SENSOREN[i];
+        this.querySelectorAll('.sp-kaart').forEach((b) => b.setAttribute('aria-selected', String(+b.dataset.i === i)));
+        this.querySelector('.sp-uitleg').innerHTML = `<div class="al-kolommen"><div><strong>Wanneer</strong><p>${s.wanneer}</p></div><div><strong>Let op</strong><p>${s.letop}</p></div></div>`;
+      };
+      this.querySelectorAll('.sp-kaart').forEach((b) => b.addEventListener('click', () => toon(+b.dataset.i)));
+      toon(0);
+    }
+  }
+
+  // =====================================================================
+  // 7. Plaatsing van de ECG-elektroden
+  // =====================================================================
+  const ELEKTRODEN = {
+    RA: { x: 88, y: 72, iec: ['R', '#e0333f', '#fff'], aha: ['RA', '#f4f4f4', '#222'], plek: 'Rechterarm: onder de rechter clavicula (bij bewaking op de romp in plaats van op de arm).' },
+    LA: { x: 212, y: 72, iec: ['L', '#f2c230', '#222'], aha: ['LA', '#222', '#fff'], plek: 'Linkerarm: onder de linker clavicula.' },
+    RL: { x: 98, y: 292, iec: ['N', '#222', '#fff'], aha: ['RL', '#2c9a5a', '#fff'], plek: 'Rechterbeen (neutraal/aarde): rechts onderaan de romp, op de onderste rib of in de onderbuik.' },
+    LL: { x: 202, y: 292, iec: ['F', '#2c9a5a', '#fff'], aha: ['LL', '#e0333f', '#fff'], plek: 'Linkerbeen: links onderaan de romp, op de onderste rib of in de onderbuik.' },
+    V1: { x: 137, y: 150, iec: ['C1', '#f4f4f4', '#e0333f'], aha: ['V1', '#e0333f', '#fff'], plek: 'V1: 4e intercostaalruimte, rechts naast het sternum.' },
+    V2: { x: 163, y: 150, iec: ['C2', '#f4f4f4', '#b8930f'], aha: ['V2', '#f2c230', '#222'], plek: 'V2: 4e intercostaalruimte, links naast het sternum.' },
+    V3: { x: 178, y: 170, iec: ['C3', '#f4f4f4', '#2c9a5a'], aha: ['V3', '#2c9a5a', '#fff'], plek: 'V3: precies tussen V2 en V4.' },
+    V4: { x: 194, y: 186, iec: ['C4', '#f4f4f4', '#8a5a2b'], aha: ['V4', '#2f6fd6', '#fff'], plek: 'V4: 5e intercostaalruimte in de midclaviculairlijn.' },
+    V5: { x: 220, y: 188, iec: ['C5', '#f4f4f4', '#222'], aha: ['V5', '#e8862a', '#fff'], plek: 'V5: zelfde hoogte als V4, in de voorste axillairlijn. Op de OK de standaard borstelektrode: het gevoeligst voor ischemie.' },
+    V6: { x: 244, y: 190, iec: ['C6', '#f4f4f4', '#7c4dbd'], aha: ['V6', '#7c4dbd', '#fff'], plek: 'V6: zelfde hoogte als V4, in de midaxillairlijn.' },
+  };
+  const ELEKTRODE_SETS = {
+    3: { naam: '3 afleidingen', e: ['RA', 'LA', 'LL'], tekst: 'Drie elektroden geven de afleidingen I, II en III. Genoeg voor het ritme, maar weinig gevoelig voor ischemie. Tip: met de CM5-configuratie (RA op het manubrium, LA op de V5-positie, afleiding I) vang je toch ischemie van de voorwand op.' },
+    5: { naam: '5 afleidingen (OK)', e: ['RA', 'LA', 'RL', 'LL', 'V5'], tekst: 'De standaard op de OK: vier elektroden op de romp en één borstelektrode op <b>V5</b>. Je bewaakt tegelijk afleiding II (ritme) en V5 (ischemie). Op afdelingen met telemetrie zit de borstelektrode vaak op V1, omdat die geschikter is om ritmestoornissen te onderscheiden.' },
+    12: { naam: '12 afleidingen', e: ['RA', 'LA', 'RL', 'LL', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6'], tekst: 'Een volledig 12-afleidingen-ECG gebruik je voor diagnostiek, bijvoorbeeld bij verdenking op ischemie of een onduidelijke ritmestoornis – niet voor continue bewaking. Voor een diagnostisch ECG horen de ledemaatelektroden op de armen en benen.' },
+  };
+
+  class AlElektroden extends HTMLElement {
+    connectedCallback() {
+      if (this._klaar) return;
+      this._klaar = true;
+      this.set = ELEKTRODE_SETS[this.getAttribute('afleidingen')] ? this.getAttribute('afleidingen') : '5';
+      this.kleur = 'iec';
+      this.innerHTML = `
+<div class="al-kaart">
+  <div class="al-kop"><span class="al-label">Interactief</span><h4>Elektroden plakken</h4>
+    <div class="al-knoppen"><button type="button" class="al-knop" data-kleur="iec" aria-pressed="true">Europa (IEC)</button><button type="button" class="al-knop" data-kleur="aha" aria-pressed="false">VS (AHA)</button></div>
+  </div>
+  <div class="al-chips" role="group" aria-label="Aantal afleidingen">${Object.entries(ELEKTRODE_SETS)
+    .map(([k, s]) => `<button type="button" class="al-chip" data-set="${k}">${s.naam}</button>`)
+    .join('')}</div>
+  <div class="el-wrap">
+    <svg class="el-svg" viewBox="0 0 300 340" role="img" aria-label="Thorax met de plaats van de ECG-elektroden">
+      <path class="el-romp" d="M70 34 Q150 14 230 34 Q258 42 266 66 L258 316 Q150 334 42 316 L34 66 Q42 42 70 34 Z"/>
+      <path class="el-bot" d="M150 50 L96 40 M150 50 L204 40"/>
+      <rect class="el-bot" x="141" y="52" width="18" height="134" rx="6"/>
+      ${[0, 1, 2, 3, 4, 5].map((i) => { const y = 96 + i * 30; return `<path class="el-rib" d="M141 ${y} Q100 ${y - 6} 62 ${y + 22}"/><path class="el-rib" d="M159 ${y} Q200 ${y - 6} 238 ${y + 22}"/>`; }).join('')}
+      <path class="el-rib" d="M141 186 Q120 230 80 250 M159 186 Q180 230 220 250"/>
+      <text x="150" y="330" text-anchor="middle" class="el-tekst">rechts ← patiënt → links</text>
+      <g class="el-punten"></g>
+    </svg>
+    <div class="el-info">
+      <h5></h5>
+      <p class="el-uitleg"></p>
+      <div class="el-detail"><strong>Tik op een elektrode</strong><span>voor de precieze plaats.</span></div>
+    </div>
+  </div>
+</div>`;
+      this.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => { this.set = b.dataset.set; this.render(); }));
+      this.querySelectorAll('[data-kleur]').forEach((b) => b.addEventListener('click', () => { this.kleur = b.dataset.kleur; this.render(); }));
+      this.render();
+    }
+    render() {
+      const s = ELEKTRODE_SETS[this.set];
+      this.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === this.set)));
+      this.querySelectorAll('[data-kleur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kleur === this.kleur)));
+      this.querySelector('.el-info h5').textContent = s.naam;
+      this.querySelector('.el-uitleg').innerHTML = s.tekst;
+      this.querySelector('.el-punten').innerHTML = s.e
+        .map((k) => {
+          const e = ELEKTRODEN[k];
+          const [label, vul, tekst] = e[this.kleur];
+          return `<g class="el-punt" data-e="${k}" tabindex="0" role="button" aria-label="${label}"><circle cx="${e.x}" cy="${e.y}" r="13" fill="${vul}" stroke="${tekst === '#fff' ? vul : '#999'}" stroke-width="1.5"/><text x="${e.x}" y="${e.y + 4}" text-anchor="middle" fill="${tekst}" font-size="${label.length > 1 ? 10 : 12}" font-weight="700">${label}</text></g>`;
+        })
+        .join('');
+      this.querySelectorAll('.el-punt').forEach((g) => {
+        const toon = () => {
+          this.querySelectorAll('.el-punt').forEach((x) => x.classList.toggle('actief', x === g));
+          const e = ELEKTRODEN[g.dataset.e];
+          this.querySelector('.el-detail').innerHTML = `<strong>${e[this.kleur][0]}</strong><span>${e.plek}</span>`;
+        };
+        g.addEventListener('click', toon);
+        g.addEventListener('keydown', (ev) => (ev.key === 'Enter' || ev.key === ' ') && toon());
+      });
+    }
+  }
+
+  // =====================================================================
+  // 8. ECG-ritmes op ECG-papier
+  // =====================================================================
+  const qrsZonderP = (s, rr) => ecgSlag(s, rr) - 0.11 * g(s, 0.06, 0.022);
+  const vesSlag = (s) => -0.25 * g(s, 0.1, 0.03) + 1.05 * g(s, 0.16, 0.035) - 0.55 * g(s, 0.24, 0.04) - 0.35 * g(s, 0.48, 0.08);
+  const RITMES = {
+    sinus: {
+      naam: 'Sinusritme', hf: '60–100/min',
+      slagen: (t) => 0.8, p: true,
+      herken: ['Regelmatig, 60–100/min', 'Voor elk QRS-complex een P-top', 'Smalle QRS-complexen'],
+      ok: 'Het normale ritme. Leer het goed kennen: dan valt elke afwijking direct op.',
+    },
+    brady: {
+      naam: 'Sinusbradycardie', hf: '< 60/min',
+      slagen: () => 1.35, p: true,
+      herken: ['Regelmatig, < 60/min', 'Normale P-top voor elk QRS'],
+      ok: 'Opioïden (remifentanil), propofol, hoog neuraxiaal blok, vagale reflexen (tractie, insufflatie, oculocardiale reflex). Bij symptomen: stop de prikkel, atropine of efedrine.',
+    },
+    tachy: {
+      naam: 'Sinustachycardie', hf: '> 100/min',
+      slagen: () => 0.48, p: true,
+      herken: ['Regelmatig, > 100/min', 'P-top voor elk QRS (kan in de T-top verdwijnen)'],
+      ok: 'Pijn of te oppervlakkige anesthesie, hypovolemie of bloeding, koorts, hypoxie of hypercapnie, medicatie. Behandel de oorzaak.',
+    },
+    af: {
+      naam: 'Atriumfibrilleren', hf: 'wisselend',
+      slagen: () => 0.42 + Math.random() * 0.55, p: false,
+      basis: (t) => 0.035 * Math.sin(2 * Math.PI * 6.3 * t) + 0.025 * Math.sin(2 * Math.PI * 8.9 * t + 1),
+      herken: ['Volledig onregelmatig ("irregulair irregulair")', 'Geen P-toppen, golvende basislijn'],
+      ok: 'Ouderen, hartziekten, elektrolytstoornissen, hypothermie, thoraxchirurgie. Let op de bloeddruk (verlies van de atriumkick) en de ventrikelfrequentie.',
+    },
+    flutter: {
+      naam: 'Atriumflutter', hf: 'vaak 75 of 150/min',
+      slagen: () => 0.8, p: false,
+      basis: (t) => 0.13 * (2 * ((t * 5) % 1) - 1) * -1,
+      herken: ['Zaagtandpatroon (fluttergolven, ca. 300/min)', 'Vaak een vaste geleiding, bijv. 2:1 of 4:1'],
+      ok: 'Een plotselinge regelmatige tachycardie van 150/min kan een flutter met 2:1-geleiding zijn.',
+    },
+    ves: {
+      naam: 'Ventriculaire extrasystolen', hf: 'onderliggend ritme',
+      slagen: (t, i) => (i % 4 === 2 ? 0.48 : i % 4 === 3 ? 1.12 : 0.8), p: true, ves: (i) => i % 4 === 3,
+      herken: ['Vroeg optredend, breed en bizar QRS-complex', 'Geen P-top ervoor; vaak gevolgd door een compenserende pauze'],
+      ok: 'Catecholaminen of lichte anesthesie, maar sluit ook hypoxie, hypokaliëmie, een draad of katheter in het hart en ischemie uit.',
+    },
+    nodaal: {
+      naam: 'Nodaal (junctioneel) ritme', hf: '40–60/min',
+      slagen: () => 1.15, p: false,
+      herken: ['Regelmatig, smal QRS', 'Geen of een negatieve P-top in afleiding II'],
+      ok: 'Vaak bij diepe inhalatie-anesthesie. De bloeddruk kan dalen door het wegvallen van de atriumkick.',
+    },
+    avblok: {
+      naam: 'AV-blok 3e graad', hf: '30–45/min',
+      slagen: () => 1.7, p: false, ves: () => true, boezems: 0.72,
+      herken: ['P-toppen en QRS-complexen staan los van elkaar', 'Trage, vaak brede ventriculaire escape-complexen'],
+      ok: 'Ischemie, medicatie, structureel hartlijden. Bij hemodynamische instabiliteit: (transcutane) pacing volgens protocol.',
+    },
+    vt: {
+      naam: 'Ventriculaire tachycardie', hf: '> 120/min',
+      continu: (t) => {
+        const f = 2.8;
+        const fase = (t * f) % 1;
+        return 0.15 + 0.85 * Math.sin(2 * Math.PI * fase) * (fase < 0.5 ? 1 : 0.55);
+      },
+      herken: ['Snel, regelmatig ritme met brede QRS-complexen', 'Geen herkenbare P-toppen'],
+      ok: 'Voel direct een pols! Zonder output: reanimeren en defibrilleren. Met output: hulp, elektrolyten, cardioversie of medicatie volgens het ALS-algoritme.',
+    },
+    vf: {
+      naam: 'Ventrikelfibrilleren', hf: 'geen output',
+      continu: (t) => 0.45 * Math.sin(2 * Math.PI * 4.6 * t + 0.9 * Math.sin(2 * Math.PI * 0.37 * t)) * (0.6 + 0.4 * Math.sin(2 * Math.PI * 0.21 * t)) + 0.15 * Math.sin(2 * Math.PI * 7.3 * t + 1),
+      herken: ['Chaotische golven zonder herkenbare complexen', 'Geen output: geen pols, geen pleth, EtCO₂ zakt weg'],
+      ok: 'Circulatiestilstand: hulp roepen, borstcompressies en zo snel mogelijk defibrilleren (ALS-algoritme).',
+    },
+    asystolie: {
+      naam: 'Asystolie', hf: 'geen',
+      continu: (t) => 0.02 * Math.sin(2 * Math.PI * 0.3 * t),
+      herken: ['Vlakke lijn', 'Controleer altijd de elektroden en de versterking: is het écht asystolie?'],
+      ok: 'Reanimatie met borstcompressies en adrenaline; niet defibrilleren. Zoek naar de 4 H’s en 4 T’s.',
+    },
+  };
+
+  class AlRitmes extends HTMLElement {
+    connectedCallback() {
+      if (this._klaar) return;
+      this._klaar = true;
+      this.innerHTML = `
+<div class="al-kaart">
+  <div class="al-kop"><span class="al-label">Interactief</span><h4>ECG-ritmes herkennen</h4>
+    <div class="al-knoppen"><button type="button" class="al-knop" data-act="speel"></button><button type="button" class="al-knop" data-act="raad" aria-pressed="false">🎯 Oefenmodus</button></div>
+  </div>
+  <div class="al-chips" role="group" aria-label="Kies een ritme">${Object.entries(RITMES)
+    .map(([k, r]) => `<button type="button" class="al-chip" data-r="${k}">${r.naam}</button>`)
+    .join('')}</div>
+  <div class="rt-papier"></div>
+  <div class="al-uitleg rt-uitleg" aria-live="polite"></div>
+</div>`;
+      this.cv = maakCanvas(this.querySelector('.rt-papier'), (cv) => this.wis(cv));
+      this.t = 0;
+      this.oefen = false;
+      this.querySelectorAll('[data-r]').forEach((b) =>
+        b.addEventListener('click', () => {
+          if (this.oefen && this.ritme) return this.antwoord(b.dataset.r);
+          this.kies(b.dataset.r);
+        }),
+      );
+      this.lus = new Lus(this, (dt) => this.stap(dt));
+      const speel = this.querySelector('[data-act="speel"]');
+      const zetSpeel = () => (speel.textContent = this.lus.speelt ? '⏸ Pauze' : '▶ Start');
+      zetSpeel();
+      speel.addEventListener('click', () => { this.lus.zet(!this.lus.speelt); zetSpeel(); });
+      const raad = this.querySelector('[data-act="raad"]');
+      raad.addEventListener('click', () => {
+        this.oefen = !this.oefen;
+        raad.setAttribute('aria-pressed', String(this.oefen));
+        if (this.oefen) this.nieuweOpgave();
+        else this.kies(this.ritme);
+      });
+      document.addEventListener('al-thema', () => this.wis());
+      this.kies(RITMES[this.getAttribute('ritme')] ? this.getAttribute('ritme') : 'sinus');
+      for (let i = 0; i < 160; i++) this.stap(0.05);
+    }
+
+    kies(k, verberg = false) {
+      this.ritme = k;
+      const r = RITMES[k];
+      this.slagen = [];
+      this.boezems = [];
+      this.slagNr = 0;
+      this.volgende = this.t + 0.1;
+      this.volgendeP = this.t;
+      this.querySelectorAll('[data-r]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(!verberg && b.dataset.r === k));
+        b.classList.remove('goed', 'fout');
+      });
+      this.querySelector('.rt-uitleg').innerHTML = verberg
+        ? `<h5>Welk ritme is dit?</h5><p>Kijk naar de frequentie, de regelmaat, de P-toppen en de breedte van het QRS-complex. Kies hierboven het juiste ritme.</p>`
+        : `<h5>${r.naam} <small class="rt-hf">${r.hf}</small></h5><div class="al-kolommen"><div><strong>Herkenning</strong><ul>${r.herken.map((h) => `<li>${h}</li>`).join('')}</ul></div><div><strong>Op de OK</strong><p>${r.ok}</p></div></div>`;
+    }
+
+    nieuweOpgave() {
+      const keys = Object.keys(RITMES).filter((k) => k !== this.ritme);
+      this.kies(keys[Math.floor(Math.random() * keys.length)], true);
+    }
+
+    antwoord(k) {
+      const goed = k === this.ritme;
+      const knop = this.querySelector(`[data-r="${k}"]`);
+      knop.classList.add(goed ? 'goed' : 'fout');
+      if (goed) {
+        const echt = this.ritme;
+        this.kies(echt);
+        this.querySelector(`[data-r="${echt}"]`).classList.add('goed');
+        this.querySelector('.rt-uitleg').insertAdjacentHTML('beforeend', '<button type="button" class="knop klein rt-volgende">Volgende ritme →</button>');
+        this.querySelector('.rt-volgende').addEventListener('click', () => this.nieuweOpgave());
+      }
+    }
+
+    wis(cv = this.cv) {
+      this.data = new Float32Array(cv?.w || 1).fill(NaN);
+      this.x = 0;
+    }
+
+    waarde(t) {
+      const r = RITMES[this.ritme];
+      if (r.continu) return r.continu(t) + (Math.random() - 0.5) * 0.01;
+      let v = r.basis ? r.basis(t) : 0;
+      for (let i = this.slagen.length - 1, n = 0; i >= 0 && n < 3; i--) {
+        const sl = this.slagen[i];
+        if (sl.t > t + 0.3) continue;
+        n++;
+        const s = t - sl.t;
+        v += sl.ves ? vesSlag(s) : r.p ? ecgSlag(s, sl.rr) : qrsZonderP(s, sl.rr);
+      }
+      for (const p of this.boezems) v += 0.16 * g(t - p, 0, 0.025);
+      return v + (Math.random() - 0.5) * 0.01;
+    }
+
+    stap(dt) {
+      const r = RITMES[this.ritme];
+      this.t += dt;
+      const t = this.t;
+      while (!r.continu && this.volgende <= t + 0.5) {
+        const rr = r.slagen(t, this.slagNr);
+        this.slagen.push({ t: this.volgende, rr, ves: r.ves ? r.ves(this.slagNr) : false });
+        if (this.slagen.length > 8) this.slagen.shift();
+        this.volgende += rr;
+        this.slagNr++;
+      }
+      while (r.boezems && this.volgendeP <= t + 0.5) {
+        this.boezems.push(this.volgendeP);
+        if (this.boezems.length > 6) this.boezems.shift();
+        this.volgendeP += r.boezems;
+      }
+      const { w } = this.cv;
+      if (!w) return;
+      if (!this.data || this.data.length !== w) this.wis();
+      const px = w / 6;
+      const xNieuw = this.x + dt * px;
+      for (let c = Math.floor(this.x) + 1; c <= Math.floor(xNieuw); c++) {
+        const col = c % w;
+        this.data[col] = this.waarde(t - (xNieuw - c) / px);
+        for (let gap = 1; gap <= 10; gap++) this.data[(col + gap) % w] = NaN;
+      }
+      this.x = xNieuw % w;
+      this.teken();
+    }
+
+    teken() {
+      const { ctx, w, h } = this.cv;
+      const thema = document.documentElement.dataset.theme;
+      const donker = thema === 'dark' || (!thema && matchMedia('(prefers-color-scheme: dark)').matches);
+      ctx.fillStyle = donker ? '#1b1416' : '#fff6f6';
+      ctx.fillRect(0, 0, w, h);
+      const mm = w / 150; // 6 s × 25 mm/s
+      for (let i = 0; i * mm <= w; i++) {
+        ctx.strokeStyle = i % 5 === 0 ? (donker ? 'rgba(255,90,110,.35)' : 'rgba(225,80,95,.35)') : donker ? 'rgba(255,90,110,.12)' : 'rgba(225,80,95,.13)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(i * mm + 0.5, 0);
+        ctx.lineTo(i * mm + 0.5, h);
+        ctx.stroke();
+      }
+      for (let j = 0; j * mm <= h; j++) {
+        ctx.strokeStyle = j % 5 === 0 ? (donker ? 'rgba(255,90,110,.35)' : 'rgba(225,80,95,.35)') : donker ? 'rgba(255,90,110,.12)' : 'rgba(225,80,95,.13)';
+        ctx.beginPath();
+        ctx.moveTo(0, j * mm + 0.5);
+        ctx.lineTo(w, j * mm + 0.5);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = donker ? '#f1f1f1' : '#1a1a1a';
+      ctx.lineWidth = 1.8;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      let pen = false;
+      const nul = h * 0.62;
+      const schaal = h * 0.5;
+      for (let x = 0; x < w; x++) {
+        const v = this.data[x];
+        if (Number.isNaN(v)) { pen = false; continue; }
+        const y = nul - v * schaal;
+        pen ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        pen = true;
+      }
+      ctx.stroke();
+      ctx.fillStyle = donker ? 'rgba(255,255,255,.6)' : 'rgba(0,0,0,.5)';
+      ctx.font = '11px system-ui, sans-serif';
+      ctx.fillText('II · 25 mm/s', 8, 14);
+    }
+  }
+
+  // =====================================================================
+  // 9. Frank-Starling en pulse pressure variation (PPV)
+  // =====================================================================
+  const starling = (x) => (1 - Math.exp(-2.4 * x)) / (1 - Math.exp(-2.4));
+
+  class AlStarling extends HTMLElement {
+    connectedCallback() {
+      if (this._klaar) return;
+      this._klaar = true;
+      this.innerHTML = `
+<div class="al-kaart">
+  <div class="al-kop"><span class="al-label">Interactief</span><h4>Frank-Starling en PPV</h4>
+    <div class="al-knoppen"><button type="button" class="al-knop" data-act="speel"></button></div>
+  </div>
+  <div class="fs-grid">
+    <div class="fs-curve"></div>
+    <div class="fs-art"></div>
+  </div>
+  <div class="o2-uitslag">
+    <div>PPV<b data-u="ppv">--</b></div>
+    <div>Positie op de curve<b data-u="pos">--</b></div>
+    <div>Vullingsrespons<b data-u="resp">--</b></div>
+  </div>
+  <div class="o2-regelaars">
+    <label class="al-slider">Vulling (preload) <input type="range" data-r="vulling" min="0.15" max="0.95" step="0.01" value="0.22"><output data-o="vulling"></output></label>
+    <label class="al-slider">Teugvolume <input type="range" data-r="tv" min="4" max="10" step="0.5" value="8"><output data-o="tv"></output></label>
+  </div>
+  <div class="al-uitleg" aria-live="polite"></div>
+</div>`;
+      this.curve = maakCanvas(this.querySelector('.fs-curve'), () => this.teken());
+      this.art = maakCanvas(this.querySelector('.fs-art'), () => { this.artData = null; });
+      this.r = {};
+      this.querySelectorAll('[data-r]').forEach((el) => {
+        this.r[el.dataset.r] = el;
+        el.addEventListener('input', () => this.teken());
+      });
+      this.t = 0;
+      this.lus = new Lus(this, (dt) => this.stap(dt));
+      const speel = this.querySelector('[data-act="speel"]');
+      const zetSpeel = () => (speel.textContent = this.lus.speelt ? '⏸ Pauze' : '▶ Start');
+      zetSpeel();
+      speel.addEventListener('click', () => { this.lus.zet(!this.lus.speelt); zetSpeel(); });
+      document.addEventListener('al-thema', () => this.teken());
+      for (let i = 0; i < 120; i++) this.stap(0.05);
+      this.teken();
+    }
+
+    model() {
+      const x0 = +this.r.vulling.value;
+      const tv = +this.r.tv.value;
+      const A = 0.006 * tv; // daling van de preload tijdens de inspiratie (overdrukbeademing)
+      const svMax = starling(x0);
+      const svMin = starling(Math.max(0.01, x0 - A));
+      const ppv = ((svMax - svMin) / ((svMax + svMin) / 2)) * 100;
+      return { x0, tv, A, svMax, svMin, ppv };
+    }
+
+    stap(dt) {
+      this.t += dt;
+      const m = this.model();
+      const adem = 0.5 + 0.5 * Math.sin((2 * Math.PI * this.t) / 5); // 12/min
+      this.xNu = m.x0 - m.A * adem;
+      // arteriële curve: slagvolume bepaalt de polsdruk
+      const { w } = this.art;
+      if (!w) return;
+      if (!this.artData || this.artData.length !== w) { this.artData = new Float32Array(w).fill(NaN); this.ax = 0; this.slagen = []; this.volgende = this.t; }
+      while (this.volgende <= this.t) {
+        this.slagen.push({ t: this.volgende, sv: starling(this.xNu) });
+        if (this.slagen.length > 4) this.slagen.shift();
+        this.volgende += 0.75;
+      }
+      const px = w / 8;
+      const xNieuw = this.ax + dt * px;
+      for (let c = Math.floor(this.ax) + 1; c <= Math.floor(xNieuw); c++) {
+        const tc = this.t - (xNieuw - c) / px;
+        let v = 0;
+        for (const s of this.slagen) if (s.t <= tc) v = Math.max(v, abpSlag(tc - s.t, 0.75) * s.sv);
+        const col = c % w;
+        this.artData[col] = v;
+        for (let gap = 1; gap <= 8; gap++) this.artData[(col + gap) % w] = NaN;
+      }
+      this.ax = xNieuw % w;
+      this.teken();
+    }
+
+    teken() {
+      if (!this.curve || !this.r?.vulling) return;
+      const m = this.model();
+      const q = (s) => this.querySelector(s);
+      q('[data-o="vulling"]').textContent = m.x0 < 0.28 ? 'laag' : m.x0 < 0.42 ? 'matig' : 'hoog';
+      q('[data-o="tv"]').textContent = `${fmt(m.tv, 1)} ml/kg`;
+      q('[data-u="ppv"]').textContent = `${fmt(m.ppv, 0)}%`;
+      const steil = m.x0 < 0.28;
+      q('[data-u="pos"]').textContent = steil ? 'steil deel' : m.x0 < 0.42 ? 'overgang' : 'vlak deel';
+      const [resp, kleur] = m.ppv > 13 ? ['waarschijnlijk', 'var(--groen)'] : m.ppv >= 9 ? ['grijze zone', 'var(--oranje)'] : ['onwaarschijnlijk', 'var(--rood)'];
+      q('[data-u="resp"]').textContent = resp;
+      q('[data-u="resp"]').style.color = kleur;
+      q('.al-uitleg').innerHTML =
+        (steil
+          ? '<p><b>Steil deel van de curve:</b> een kleine verandering van de preload geeft een grote verandering van het slagvolume. De ademhaling laat het slagvolume (en de polsdruk) dus sterk schommelen: <b>hoge PPV</b>. Een vochtbolus zal het slagvolume waarschijnlijk verhogen.</p>'
+          : m.x0 >= 0.42
+            ? '<p><b>Vlak deel van de curve:</b> het hart is al goed gevuld. Extra preload verandert het slagvolume nauwelijks: <b>lage PPV</b>. Meer vocht helpt hier niet en kan schaden (stuwing, oedeem).</p>'
+            : '<p><b>Overgangsgebied:</b> de PPV valt vaak in de grijze zone (9–13%). Combineer met de kliniek of een kleine vochtbolus met evaluatie.</p>') +
+        (m.tv < 7 ? '<p class="fs-let">⚠️ Bij een laag teugvolume (< 8 ml/kg) schommelt de preload minder: de PPV <b>onderschat</b> de vullingsrespons. Ook bij spontane ademhaling, ritmestoornissen of een open thorax is PPV onbetrouwbaar.</p>' : '');
+
+      // Starling-curve
+      const { ctx, w, h } = this.curve;
+      if (!w) return;
+      const L = 38, R = 12, T = 14, B = 30;
+      const X = (x) => L + x * (w - L - R);
+      const Y = (v) => T + (1 - v) * (h - T - B);
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = cssVar(this, '--rand');
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(L, T);
+      ctx.lineTo(L, h - B);
+      ctx.lineTo(w - R, h - B);
+      ctx.stroke();
+      ctx.fillStyle = cssVar(this, '--tekst-3');
+      ctx.font = '11px system-ui, sans-serif';
+      ctx.fillText('Preload (vulling) →', w - R - 110, h - 10);
+      ctx.save();
+      ctx.translate(14, h - B);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Slagvolume →', 0, 0);
+      ctx.restore();
+      ctx.strokeStyle = cssVar(this, '--accent');
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0; x <= 1.0001; x += 0.01) (x ? ctx.lineTo : ctx.moveTo).call(ctx, X(x), Y(starling(x)));
+      ctx.stroke();
+      // bereik door de ademhaling
+      const x1 = Math.max(0.01, m.x0 - m.A);
+      ctx.fillStyle = 'rgba(99,102,241,.14)';
+      ctx.fillRect(X(x1), T, X(m.x0) - X(x1), h - T - B);
+      ctx.fillRect(L, Y(m.svMax), w - L - R, Y(m.svMin) - Y(m.svMax));
+      ctx.strokeStyle = cssVar(this, '--accent-2');
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1;
+      for (const [xx, vv] of [[x1, m.svMin], [m.x0, m.svMax]]) {
+        ctx.beginPath();
+        ctx.moveTo(X(xx), h - B);
+        ctx.lineTo(X(xx), Y(vv));
+        ctx.lineTo(L, Y(vv));
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      const xn = this.xNu ?? m.x0;
+      ctx.fillStyle = cssVar(this, '--accent-2');
+      ctx.beginPath();
+      ctx.arc(X(xn), Y(starling(xn)), 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // arteriële curve
+      const a = this.art;
+      if (!a.w || !this.artData) return;
+      a.ctx.clearRect(0, 0, a.w, a.h);
+      a.ctx.fillStyle = '#05080b';
+      a.ctx.fillRect(0, 0, a.w, a.h);
+      a.ctx.fillStyle = 'rgba(255,255,255,.55)';
+      a.ctx.font = '11px system-ui, sans-serif';
+      a.ctx.fillText('ABP – polsdruk varieert met de beademing', 8, 16);
+      a.ctx.strokeStyle = '#ff5468';
+      a.ctx.lineWidth = 2;
+      a.ctx.beginPath();
+      let pen = false;
+      for (let x = 0; x < a.w; x++) {
+        const v = this.artData[x];
+        if (Number.isNaN(v)) { pen = false; continue; }
+        const y = a.h - 14 - v * (a.h - 40);
+        pen ? a.ctx.lineTo(x, y) : a.ctx.moveTo(x, y);
+        pen = true;
+      }
+      a.ctx.stroke();
+    }
+  }
+
+  const defs = { 'al-monitor': AlMonitor, 'al-hart': AlHart, 'al-inductie': AlInductie, 'al-capnogram': AlCapnogram, 'al-o2curve': AlO2Curve, 'al-sensorplaats': AlSensorplaats, 'al-elektroden': AlElektroden, 'al-ritmes': AlRitmes, 'al-starling': AlStarling };
   for (const [naam, klasse] of Object.entries(defs)) if (!customElements.get(naam)) customElements.define(naam, klasse);
 })();
